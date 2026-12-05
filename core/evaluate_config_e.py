@@ -28,7 +28,8 @@ def load_model():
 
     checkpoint = torch.load(
         CHECKPOINT_PATH,
-        map_location="cpu"
+        map_location="cpu",
+        weights_only=True,
     )
 
     model = PythonMindModel(
@@ -152,9 +153,9 @@ def evaluate_unseen():
 
     total = len(tests)
 
-    print("\n========== PYTHONMIND CONFIG D SUMMARY ==========")
+    print("\n========== PYTHONMIND CONFIG E SUMMARY ==========")
     print("Evaluation Type: UNSEEN TASKS")
-    print("Model: PYTHONMIND CONFIG D")
+    print("Model: PYTHONMIND CONFIG E")
     print("Total Tests:", total)
     print(f"Syntax Passes: {syntax_passes}/{total}")
     print(f"Functional Passes: {functional_passes}/{total}")
@@ -162,7 +163,7 @@ def evaluate_unseen():
     print(f"Syntax Success Rate: {syntax_passes / total * 100:.2f}%")
     print(f"Functional Success Rate: {functional_passes / total * 100:.2f}%")
 
-    print("==============================================")
+    print("================================================")
 
 
 if __name__ == "__main__":
