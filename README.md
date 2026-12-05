@@ -1,119 +1,88 @@
 # PYTHONMIND
 
-> **An experimental Python-specialized Small Language Model (SLM) and AI programming assistant.**
+> An experimental Python-specialized Small Language Model (SLM) and AI programming assistant research project.
 
-PYTHONMIND is a learning-driven AI project focused on understanding, building, adapting, and evaluating compact language models for Python development.
+PythonMind is being developed in two clearly separated tracks:
 
-The project combines two complementary tracks:
+- **PythonMind Core:** a small decoder-only Transformer implemented in PyTorch from scratch for learning and controlled experiments.
+- **PythonMind Pro (planned):** a practical assistant track that may adapt a compact pretrained code model. Any selected model, training data, and license will be documented before integration.
 
-- **PythonMind Core** — a compact decoder-only Transformer implemented from the ground up to demonstrate tokenization, embeddings, causal self-attention, training, and text generation.
-- **PythonMind Pro** — an intended Python coding assistant built by adapting a suitable compact pretrained code model. Any pretrained components and their licenses will be documented clearly.
+The Core model is an experimental research baseline, not yet a reliable general-purpose Python coding assistant.
 
-This repository is under active development. Features described as planned are goals, not claims of completed functionality.
+## Current implementation
 
-## Project goals
+The repository currently includes:
 
-- Learn and implement the fundamentals of language models and Transformer architecture.
-- Build a small language model pipeline with Python and PyTorch.
-- Explore Python-focused data preparation and instruction tuning.
-- Generate Python code from natural-language instructions.
-- Explain and help debug Python code.
-- Provide a practical interface for interacting with the model.
-- Evaluate model quality, speed, size, and execution reliability.
+- A custom decoder-only Transformer with token and positional embeddings.
+- Multi-head causal self-attention, feed-forward blocks, residual connections, and layer normalization.
+- BPE tokenizer training and saved tokenizer artifacts.
+- Dataset preparation, train/validation splits, and training scripts.
+- Baseline, combined-data, targeted-data, and Config C/D/E experiment scripts and checkpoints.
+- Generation, validation-loss evaluation, unseen-task evaluation, and diagnostic scripts.
 
-## Architecture overview
+The current small-scale experiments exposed a substantial generalization gap: the model can fit parts of its training corpus but does not yet consistently generate syntactically and functionally correct code for unseen prompts. See [the development roadmap](docs/ROADMAP.md) and [architecture notes](docs/architecture.md).
 
-The intended end-to-end flow is:
+## Architecture
 
-`Prompt → Tokenizer → Token IDs → Embeddings → Transformer → Logits → Decoding → Response`
+`Prompt → Tokenizer → Token IDs → Embeddings → Transformer → Logits → Decoding → Generated text`
 
-The product architecture is planned around these components:
-
-| Component | Responsibility |
-|---|---|
-| Tokenizer | Convert text into tokens and token IDs |
-| PythonMind Core | Custom decoder-only Transformer for learning and experiments |
-| PythonMind Pro | Compact pretrained code model, potentially adapted for Python tasks |
-| Inference layer | Prompt formatting, generation, and decoding |
-| Backend | API layer planned with FastAPI |
-| Frontend | Interactive development interface planned with React |
-| Evaluation | Syntax checks, test execution, latency, throughput, and model-size measurements |
-
-See [the architecture notes](docs/architecture.md) for more detail.
-
-## Planned capabilities
-
-- [ ] Natural-language-to-Python code generation
-- [ ] Python code explanation
-- [ ] Debugging assistance
-- [ ] Interactive Python playground with isolated execution
-- [ ] Model and benchmark dashboard
-- [ ] Documented comparison between the custom Core model and adapted pretrained model
-
-**Security note:** Untrusted Python code must never be executed directly on the application host. Any code-execution feature will require an appropriately isolated environment with resource and time limits.
-
-## Technology direction
-
-- Python
-- PyTorch
-- NumPy
-- Hugging Face Tokenizers / Transformers / Datasets
-- PEFT for parameter-efficient fine-tuning experiments
-- FastAPI for the backend
-- React and Vite for the frontend
-- Git and GitHub for version control
-
-The exact model, dataset, and deployment choices will be recorded as the implementation develops. Model and dataset licenses will be reviewed before use.
-
-## Development roadmap
-
-1. Mathematical foundations and probability
-2. NLP fundamentals and tokenizer implementation
-3. Neural-network building blocks
-4. Transformer architecture and attention
-5. Implement and train PythonMind Core
-6. Prepare Python-focused datasets and explore model adaptation
-7. Optimize inference and evaluate performance
-8. Build the API and user interface
-9. Add safe execution and end-to-end testing
-10. Prepare documentation and exhibition demonstration
-
-Track progress in [ROADMAP.md](docs/ROADMAP.md).
+The Core model uses a compact decoder-only Transformer. The current experimental configuration has used an embedding dimension of 64, four attention heads, two Transformer blocks, and a vocabulary of up to 800 tokens. Exact settings are stored with individual experiment scripts and checkpoints; do not assume every checkpoint uses identical settings.
 
 ## Repository structure
 
 ```text
 pythonmind/
-├── core/           # Custom Transformer implementation
-├── tokenizer/      # Tokenizer training and encode/decode pipeline
-├── data/           # Dataset preparation documentation and scripts
-├── finetuning/     # Fine-tuning experiments
-├── backend/        # FastAPI application
-├── frontend/       # React application
-├── evaluation/     # Model evaluation and benchmarks
-├── docs/           # Architecture and project roadmap
-├── tests/          # Automated tests
+├── core/           # Model, training, generation, evaluation, diagnostics
+├── tokenizer/      # Tokenizer implementations and saved tokenizer files
+├── data/           # Training, validation, and unseen-test datasets
+├── checkpoints/    # Experimental model checkpoints
+├── docs/           # Architecture and roadmap
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
-Directories will be populated as their corresponding components are implemented. Large model weights, generated datasets, secrets, and local environment files should not be committed to Git.
+## Running the current code
 
-## Current status
+Install dependencies in a virtual environment. Install a PyTorch build suitable for your machine from the official PyTorch instructions, then install the remaining project dependencies:
 
-**Stage:** Project setup and foundational learning.
+```bash
+pip install -r requirements.txt
+```
 
-The repository currently contains project documentation and configuration. Model implementation, training, fine-tuning, application features, and benchmarks are planned work until supported by code and recorded results.
+Run commands from the repository root so the relative data and tokenizer paths resolve correctly. For example:
 
-## Responsible use and attribution
+```bash
+python -m core.generate
+python -m core.evaluate_unseen
+```
 
-This project is intended for educational and experimental use. Outputs from language models can be incorrect or insecure; generated code should be reviewed and tested. Third-party models and datasets will retain their required attribution and license notices.
+Training scripts are experiment-specific. Read the configuration constants and dataset paths in a script before running it; training can overwrite its configured checkpoint.
+
+## Evaluation principles
+
+We distinguish between:
+
+- **Validation token loss/accuracy:** next-token prediction on a held-out validation split.
+- **Syntax validity:** whether generated output parses as Python.
+- **Functional correctness:** whether generated functions pass the corresponding test cases.
+
+These metrics are not interchangeable. A high training token accuracy does not establish that generated programs work. Unseen-task results are currently based on a small diagnostic set and should not be presented as a broad benchmark.
+
+Generated code is untrusted. The current experimental evaluator is intended only for the repository's controlled test examples. Do not expose it as a public code-execution service or run arbitrary user-generated code on a host machine. A production execution feature requires a properly isolated sandbox with resource and time limits.
+
+## Planned work
+
+- Improve reproducible evaluation and broaden the unseen-task test set.
+- Improve dataset diversity and reduce memorization.
+- Compare controlled training configurations using the same splits and metrics.
+- Evaluate compact pretrained code models separately for the planned Pro track.
+- Build an inference API and user interface only after the model behavior is sufficiently characterized.
+- Document hardware, latency, model size, and functional test results.
+
+## Responsible use
+
+PythonMind is an educational and experimental project. Model outputs can be incorrect or insecure; review and test generated code before using it. Third-party model and dataset licenses must be checked and attributed before use.
 
 ## Author
 
 Developed as an independent AI/ML learning project.
-
----
-
-If you find an issue or have a suggestion, open a GitHub issue with steps to reproduce or a clear description.
