@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from core.evaluate_benchmark import (
@@ -19,6 +20,16 @@ def test_benchmark_has_unique_task_ids_and_cases():
     assert len(tasks) == 12
     assert len(task_ids) == len(set(task_ids))
     assert all(task["cases"] for task in tasks)
+
+
+def test_benchmark_function_names_do_not_duplicate_repository_corpus_names():
+    _, tasks = load_tasks(BENCHMARK_PATH)
+    benchmark_names = {task["function"] for task in tasks}
+    corpus_names = set()
+    for corpus_file in (ROOT / "data").glob("*.txt"):
+        content = corpus_file.read_text(encoding="utf-8")
+        corpus_names.update(re.findall(r"^\s*def\s+([A-Za-z_]\w*)\s*\(", content, re.MULTILINE))
+    assert benchmark_names.isdisjoint(corpus_names)
 
 
 def test_valid_function_passes_all_checks():
