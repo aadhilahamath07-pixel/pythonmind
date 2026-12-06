@@ -22,7 +22,7 @@ DEFAULT_BENCHMARK = ROOT / "benchmarks" / "v1" / "tasks.json"
 DEFAULT_TOKENIZER = ROOT / "tokenizer" / "pythonmind_bpe.json"
 
 SAFE_BUILTINS = {
-    "abs": abs, "all": all, "any": any, "enumerate": enumerate,
+    "abs": abs, "all": all, "any": any, "enumerate": enumerate, "set": set,
     "len": len, "max": max, "min": min, "range": range,
     "round": round, "sorted": sorted, "sum": sum, "zip": zip,
 }
