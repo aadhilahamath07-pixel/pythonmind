@@ -36,13 +36,13 @@ From the repository root, use a checkpoint and tokenizer from the same
 experiment:
 
 ```bash
-python -m core.evaluate_benchmark --checkpoint checkpoints/pythonmind_config_e.pt
+python -m core.evaluate_benchmark --checkpoint checkpoints/pythonmind_config_e.pt --tokenizer tokenizer/pythonmind_targeted_bpe.json
 ```
 
 Choose a different checkpoint, tokenizer, token limit, or report path with:
 
 ```bash
-python -m core.evaluate_benchmark --checkpoint checkpoints/pythonmind_config_e.pt --tokenizer tokenizer/pythonmind_bpe.json --max-new-tokens 100 --report reports/config_e_v1.json
+python -m core.evaluate_benchmark --checkpoint checkpoints/pythonmind_config_e.pt --tokenizer tokenizer/pythonmind_targeted_bpe.json --max-new-tokens 100 --report reports/config_e_v1.json
 ```
 
 The default report filename is `benchmark_report.json`.
