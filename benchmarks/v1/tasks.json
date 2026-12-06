@@ -1,308 +1,289 @@
 {
   "benchmark": "PythonMind Evaluation Benchmark",
   "version": "1.0",
-  "description": "A small, fixed set of candidate unseen Python function-generation tasks. Audit against training data before describing results as strictly held out.",
+  "description": "A fixed set of candidate unseen Python function-generation tasks. Exact function names are checked against repository train/validation files; review semantic similarity before claiming strict isolation.",
   "tasks": [
     {
       "task_id": "ARITH-01",
       "category": "arithmetic",
-      "prompt": "def calculate_percentage(",
-      "function": "calculate_percentage",
+      "prompt": "def calculate_box_surface_area(",
+      "function": "calculate_box_surface_area",
       "cases": [
         {
           "args": [
-            250,
-            12
+            2,
+            3,
+            4
           ],
-          "expected": 30
+          "expected": 52
         },
         {
           "args": [
-            80,
-            25
+            1,
+            2,
+            3
           ],
-          "expected": 20
+          "expected": 22
         }
       ]
     },
     {
       "task_id": "ARITH-02",
       "category": "arithmetic",
-      "prompt": "def find_largest_of_three(",
-      "function": "find_largest_of_three",
+      "prompt": "def calculate_water_bill(",
+      "function": "calculate_water_bill",
       "cases": [
         {
           "args": [
-            9,
-            4,
-            7
+            5
           ],
-          "expected": 9
+          "expected": 10
         },
         {
           "args": [
-            -3,
-            -8,
-            -1
+            15
           ],
-          "expected": -1
+          "expected": 35
+        },
+        {
+          "args": [
+            25
+          ],
+          "expected": 75
         }
       ]
     },
     {
       "task_id": "COND-01",
       "category": "conditions",
-      "prompt": "def classify_number(",
-      "function": "classify_number",
+      "prompt": "def is_valid_triangle(",
+      "function": "is_valid_triangle",
       "cases": [
         {
           "args": [
-            14
+            3,
+            4,
+            5
           ],
-          "expected": "positive"
+          "expected": true
         },
         {
           "args": [
-            -2
+            1,
+            2,
+            3
           ],
-          "expected": "negative"
+          "expected": false
         },
         {
           "args": [
-            0
+            0,
+            2,
+            2
           ],
-          "expected": "zero"
+          "expected": false
         }
       ]
     },
     {
       "task_id": "COND-02",
       "category": "conditions",
-      "prompt": "def is_leap_year(",
-      "function": "is_leap_year",
+      "prompt": "def grade_from_score(",
+      "function": "grade_from_score",
       "cases": [
         {
           "args": [
-            2024
+            95
           ],
-          "expected": true
+          "expected": "A"
         },
         {
           "args": [
-            1900
+            84
           ],
-          "expected": false
+          "expected": "B"
         },
         {
           "args": [
-            2000
+            73
           ],
-          "expected": true
+          "expected": "C"
+        },
+        {
+          "args": [
+            61
+          ],
+          "expected": "D"
+        },
+        {
+          "args": [
+            42
+          ],
+          "expected": "F"
         }
       ]
     },
     {
       "task_id": "STR-01",
       "category": "strings",
-      "prompt": "def count_vowels(",
-      "function": "count_vowels",
+      "prompt": "def has_balanced_parentheses(",
+      "function": "has_balanced_parentheses",
       "cases": [
         {
           "args": [
-            "PythonMind"
+            "(()())"
           ],
-          "expected": 2
+          "expected": true
         },
         {
           "args": [
-            "rhythm"
+            "(()"
           ],
-          "expected": 0
+          "expected": false
         },
         {
           "args": [
-            "Education"
+            "())("
           ],
-          "expected": 5
+          "expected": false
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": true
         }
       ]
     },
     {
       "task_id": "STR-02",
       "category": "strings",
-      "prompt": "def reverse_text(",
-      "function": "reverse_text",
-      "cases": [
-        {
-          "args": [
-            "python"
-          ],
-          "expected": "nohtyp"
-        },
-        {
-          "args": [
-            "AI"
-          ],
-          "expected": "IA"
-        },
-        {
-          "args": [
-            ""
-          ],
-          "expected": ""
-        }
-      ]
-    },
-    {
-      "task_id": "LIST-01",
-      "category": "lists",
-      "prompt": "def remove_duplicates(",
-      "function": "remove_duplicates",
+      "prompt": "def count_direction_changes(",
+      "function": "count_direction_changes",
       "cases": [
         {
           "args": [
             [
-              1,
-              2,
-              1,
-              3,
-              2
+              "N",
+              "N",
+              "E",
+              "E",
+              "S"
             ]
           ],
-          "expected": [
-            1,
-            2,
-            3
-          ]
+          "expected": 2
         },
         {
           "args": [
             [
-              "a",
-              "b",
-              "a"
+              "L",
+              "R",
+              "L"
             ]
           ],
-          "expected": [
-            "a",
-            "b"
-          ]
-        }
-      ]
-    },
-    {
-      "task_id": "LIST-02",
-      "category": "lists",
-      "prompt": "def second_largest(",
-      "function": "second_largest",
-      "cases": [
-        {
-          "args": [
-            [
-              4,
-              9,
-              2,
-              7
-            ]
-          ],
-          "expected": 7
+          "expected": 2
         },
         {
           "args": [
-            [
-              5,
-              5,
-              3,
-              1
-            ]
-          ],
-          "expected": 3
-        }
-      ]
-    },
-    {
-      "task_id": "LOOP-01",
-      "category": "loops",
-      "prompt": "def sum_even_numbers(",
-      "function": "sum_even_numbers",
-      "cases": [
-        {
-          "args": [
-            [
-              1,
-              2,
-              3,
-              4,
-              6
-            ]
-          ],
-          "expected": 12
-        },
-        {
-          "args": [
-            [
-              1,
-              3,
-              5
-            ]
+            []
           ],
           "expected": 0
         }
       ]
     },
     {
-      "task_id": "LOOP-02",
-      "category": "loops",
-      "prompt": "def count_frequency(",
-      "function": "count_frequency",
+      "task_id": "LIST-01",
+      "category": "lists",
+      "prompt": "def count_adjacent_duplicates(",
+      "function": "count_adjacent_duplicates",
       "cases": [
         {
           "args": [
             [
-              "a",
-              "b",
-              "a",
-              "c",
-              "b",
-              "a"
+              1,
+              1,
+              2,
+              2,
+              2,
+              3
             ]
           ],
-          "expected": {
-            "a": 3,
-            "b": 2,
-            "c": 1
-          }
+          "expected": 3
         },
         {
           "args": [
             [
-              "2",
-              "2",
-              "5"
+              1,
+              2,
+              3
             ]
           ],
-          "expected": {
-            "2": 2,
-            "5": 1
-          }
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              "a",
+              "a",
+              "a"
+            ]
+          ],
+          "expected": 2
+        }
+      ]
+    },
+    {
+      "task_id": "LIST-02",
+      "category": "lists",
+      "prompt": "def longest_increasing_streak(",
+      "function": "longest_increasing_streak",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              2,
+              3,
+              4,
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            [
+              5,
+              4,
+              3
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": 0
         }
       ]
     },
     {
       "task_id": "SEARCH-01",
       "category": "search",
-      "prompt": "def find_first_index(",
-      "function": "find_first_index",
+      "prompt": "def find_peak_index(",
+      "function": "find_peak_index",
       "cases": [
         {
           "args": [
             [
-              8,
+              1,
               3,
-              6,
-              3
-            ],
-            3
+              2
+            ]
           ],
           "expected": 1
         },
@@ -310,50 +291,174 @@
           "args": [
             [
               4,
-              5,
-              6
-            ],
-            9
+              3,
+              2
+            ]
           ],
-          "expected": -1
+          "expected": 0
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "expected": 2
         }
       ]
     },
     {
-      "task_id": "SORT-01",
-      "category": "sorting",
-      "prompt": "def sort_numbers(",
-      "function": "sort_numbers",
+      "task_id": "INTERVAL-01",
+      "category": "intervals",
+      "prompt": "def merge_intervals(",
+      "function": "merge_intervals",
       "cases": [
         {
           "args": [
             [
-              5,
-              1,
-              4,
-              2
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                8,
+                10
+              ],
+              [
+                9,
+                12
+              ]
             ]
           ],
           "expected": [
-            1,
-            2,
-            4,
-            5
+            [
+              1,
+              6
+            ],
+            [
+              8,
+              12
+            ]
           ]
         },
         {
           "args": [
             [
-              -1,
-              3,
-              0
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
             ]
           ],
           "expected": [
-            -1,
-            0,
-            3
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
           ]
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    },
+    {
+      "task_id": "SEQ-01",
+      "category": "sequences",
+      "prompt": "def is_alternating_parity(",
+      "function": "is_alternating_parity",
+      "cases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            [
+              7
+            ]
+          ],
+          "expected": true
+        }
+      ]
+    },
+    {
+      "task_id": "SEARCH-02",
+      "category": "search",
+      "prompt": "def find_first_valley_index(",
+      "function": "find_first_valley_index",
+      "cases": [
+        {
+          "args": [
+            [
+              4,
+              2,
+              3
+            ]
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            [
+              1,
+              3,
+              2,
+              4
+            ]
+          ],
+          "expected": -1
+        },
+        {
+          "args": [
+            [
+              5,
+              4,
+              3,
+              2
+            ]
+          ],
+          "expected": -1
         }
       ]
     }
