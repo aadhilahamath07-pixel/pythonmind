@@ -3,129 +3,17 @@
   "version": "1.0",
   "description": "A small, fixed set of candidate unseen Python function-generation tasks. Audit against training data before describing results as strictly held out.",
   "tasks": [
-    {
-      "task_id": "ARITH-01",
-      "category": "arithmetic",
-      "prompt": "def calculate_percentage(",
-      "function": "calculate_percentage",
-      "cases": [
-        {"args": [250, 12], "expected": 30},
-        {"args": [80, 25], "expected": 20}
-      ]
-    },
-    {
-      "task_id": "ARITH-02",
-      "category": "arithmetic",
-      "prompt": "def find_largest_of_three(",
-      "function": "find_largest_of_three",
-      "cases": [
-        {"args": [9, 4, 7], "expected": 9},
-        {"args": [-3, -8, -1], "expected": -1}
-      ]
-    },
-    {
-      "task_id": "COND-01",
-      "category": "conditions",
-      "prompt": "def classify_number(",
-      "function": "classify_number",
-      "cases": [
-        {"args": [14], "expected": "positive"},
-        {"args": [-2], "expected": "negative"},
-        {"args": [0], "expected": "zero"}
-      ]
-    },
-    {
-      "task_id": "COND-02",
-      "category": "conditions",
-      "prompt": "def is_leap_year(",
-      "function": "is_leap_year",
-      "cases": [
-        {"args": [2024], "expected": true},
-        {"args": [1900], "expected": false},
-        {"args": [2000], "expected": true}
-      ]
-    },
-    {
-      "task_id": "STR-01",
-      "category": "strings",
-      "prompt": "def count_vowels(",
-      "function": "count_vowels",
-      "cases": [
-        {"args": ["PythonMind"], "expected": 3},
-        {"args": ["rhythm"], "expected": 0},
-        {"args": ["Education"], "expected": 5}
-      ]
-    },
-    {
-      "task_id": "STR-02",
-      "category": "strings",
-      "prompt": "def reverse_text(",
-      "function": "reverse_text",
-      "cases": [
-        {"args": ["python"], "expected": "nohtyp"},
-        {"args": ["AI"], "expected": "IA"},
-        {"args": [""], "expected": ""}
-      ]
-    },
-    {
-      "task_id": "LIST-01",
-      "category": "lists",
-      "prompt": "def remove_duplicates(",
-      "function": "remove_duplicates",
-      "cases": [
-        {"args": [[1, 2, 1, 3, 2]], "expected": [1, 2, 3]},
-        {"args": [["a", "b", "a"]], "expected": ["a", "b"]}
-      ]
-    },
-    {
-      "task_id": "LIST-02",
-      "category": "lists",
-      "prompt": "def second_largest(",
-      "function": "second_largest",
-      "cases": [
-        {"args": [[4, 9, 2, 7]], "expected": 7},
-        {"args": [[5, 5, 3, 1]], "expected": 3}
-      ]
-    },
-    {
-      "task_id": "LOOP-01",
-      "category": "loops",
-      "prompt": "def sum_even_numbers(",
-      "function": "sum_even_numbers",
-      "cases": [
-        {"args": [[1, 2, 3, 4, 6]], "expected": 12},
-        {"args": [[1, 3, 5]], "expected": 0}
-      ]
-    },
-    {
-      "task_id": "LOOP-02",
-      "category": "loops",
-      "prompt": "def count_frequency(",
-      "function": "count_frequency",
-      "cases": [
-        {"args": [["a", "b", "a", "c", "b", "a"]], "expected": {"a": 3, "b": 2, "c": 1}},
-        {"args": [[2, 2, 5]], "expected": {"2": 2, "5": 1}}
-      ]
-    },
-    {
-      "task_id": "SEARCH-01",
-      "category": "search",
-      "prompt": "def find_first_index(",
-      "function": "find_first_index",
-      "cases": [
-        {"args": [[8, 3, 6, 3], 3], "expected": 1},
-        {"args": [[4, 5, 6], 9], "expected": -1}
-      ]
-    },
-    {
-      "task_id": "SORT-01",
-      "category": "sorting",
-      "prompt": "def sort_numbers(",
-      "function": "sort_numbers",
-      "cases": [
-        {"args": [[5, 1, 4, 2]], "expected": [1, 2, 4, 5]},
-        {"args": [[-1, 3, 0]], "expected": [-1, 0, 3]}
-      ]
-    }
+    {"task_id":"ARITH-01","category":"arithmetic","prompt":"def calculate_percentage(","function":"calculate_percentage","cases":[{"args":[250,12],"expected":30},{"args":[80,25],"expected":20}]},
+    {"task_id":"ARITH-02","category":"arithmetic","prompt":"def find_largest_of_three(","function":"find_largest_of_three","cases":[{"args":[9,4,7],"expected":9},{"args":[-3,-8,-1],"expected":-1}]},
+    {"task_id":"COND-01","category":"conditions","prompt":"def classify_number(","function":"classify_number","cases":[{"args":[14],"expected":"positive"},{"args":[-2],"expected":"negative"},{"args":[0],"expected":"zero"}]},
+    {"task_id":"COND-02","category":"conditions","prompt":"def is_leap_year(","function":"is_leap_year","cases":[{"args":[2024],"expected":true},{"args":[1900],"expected":false},{"args":[2000],"expected":true}]},
+    {"task_id":"STR-01","category":"strings","prompt":"def count_vowels(","function":"count_vowels","cases":[{"args":["PythonMind"],"expected":3},{"args":["rhythm"],"expected":0},{"args":["Education"],"expected":5}]},
+    {"task_id":"STR-02","category":"strings","prompt":"def reverse_text(","function":"reverse_text","cases":[{"args":["python"],"expected":"nohtyp"},{"args":["AI"],"expected":"IA"},{"args":[""],"expected":""}]},
+    {"task_id":"LIST-01","category":"lists","prompt":"def remove_duplicates(","function":"remove_duplicates","cases":[{"args":[[1,2,1,3,2]],"expected":[1,2,3]},{"args":[["a","b","a"]],"expected":["a","b"]}]},
+    {"task_id":"LIST-02","category":"lists","prompt":"def second_largest(","function":"second_largest","cases":[{"args":[[4,9,2,7]],"expected":7},{"args":[[5,5,3,1]],"expected":3}]},
+    {"task_id":"LOOP-01","category":"loops","prompt":"def sum_even_numbers(","function":"sum_even_numbers","cases":[{"args":[[1,2,3,4,6]],"expected":12},{"args":[[1,3,5]],"expected":0}]},
+    {"task_id":"LOOP-02","category":"loops","prompt":"def count_frequency(","function":"count_frequency","cases":[{"args":[["a","b","a","c","b","a"]],"expected":{"a":3,"b":2,"c":1}},{"args":[["2","2","5"]],"expected":{"2":2,"5":1}}]},
+    {"task_id":"SEARCH-01","category":"search","prompt":"def find_first_index(","function":"find_first_index","cases":[{"args":[[8,3,6,3],3],"expected":1},{"args":[[4,5,6],9],"expected":-1}]},
+    {"task_id":"SORT-01","category":"sorting","prompt":"def sort_numbers(","function":"sort_numbers","cases":[{"args":[[5,1,4,2]],"expected":[1,2,4,5]},{"args":[[-1,3,0]],"expected":[-1,0,3]}]}
   ]
 }
