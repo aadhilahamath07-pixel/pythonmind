@@ -27,17 +27,17 @@ jobs:
       - name: Run test suite
         run: pytest -q
 
-      - name: Evaluate Config E on benchmark v1
+      - name: Compare Config E prompt strategies on benchmark v1
         run: >-
           python -m core.evaluate_benchmark
           --checkpoint checkpoints/pythonmind_config_e.pt
           --tokenizer tokenizer/pythonmind_targeted_bpe.json
           --max-new-tokens 100
-          --report benchmark_report_config_e_v1.json
+          --report benchmark_prompt_comparison_v1.json
 
-      - name: Upload benchmark report
+      - name: Upload prompt comparison report
         uses: actions/upload-artifact@v4
         with:
-          name: pythonmind-config-e-benchmark-v1
-          path: benchmark_report_config_e_v1.json
+          name: pythonmind-prompt-comparison-v1
+          path: benchmark_prompt_comparison_v1.json
           if-no-files-found: error
