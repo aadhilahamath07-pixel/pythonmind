@@ -49,7 +49,7 @@ def load_tasks(path):
             raise ValueError(f"Invalid benchmark task: {task.get('task_id')}")
         if any("expected" not in case for case in task["cases"]):
             raise ValueError(f"Every case needs an expected value: {task['task_id']}")
-        if not task["signature"].endswith("):\\n"):
+        if not task["signature"].endswith("):\n"):
             raise ValueError(f"Signature must end with a colon and newline: {task['task_id']}")
     return payload, tasks
 
