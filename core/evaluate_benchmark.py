@@ -65,13 +65,17 @@ def parse_generated_source(source):
     if not isinstance(source, str) or not source.strip() or len(source) > 10000:
         return None, "Generated source is empty or exceeds 10000 characters."
     try:
-        return ast.parse(source), None
+        tree = ast.parse(source)
+        # ast.parse accepts some invalid function signatures (for example,
+        # duplicate parameter names); compile catches those before execution.
+        compile(tree, "<pythonmind-generated>", "exec")
+        return tree, None
     except SyntaxError as error:
         return None, f"SyntaxError: {error.msg} (line {error.lineno})"
 
 
 def validate_generated_source(source, expected_function):
-    """Apply the benchmark execution policy after Python syntax parsing."""
+    """Apply the benchmark execution policy after Python syntax validation."""
     tree, parse_error = parse_generated_source(source)
     if parse_error:
         return None, parse_error
