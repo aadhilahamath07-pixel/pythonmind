@@ -18,8 +18,11 @@ but not as an execution pass.
 
 ## Task coverage
 
-The initial set contains 12 tasks across arithmetic, conditions, strings,
-lists, loops, search, and sorting. Each task has multiple input/output cases.
+The initial set contains 12 candidate tasks across arithmetic, conditions,
+strings, lists, sequences, search, and interval merging. Each task has multiple
+input/output cases. A CI test checks that benchmark function names do not
+exactly match names in repository training/validation text files; this does not
+prove semantic novelty, so inspect near-duplicate task logic as well.
 
 The data lives in `benchmarks/v1/tasks.json`, not in the model's training
 directory. This separation reduces accidental leakage, but does not prove that
