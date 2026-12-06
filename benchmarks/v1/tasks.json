@@ -25,7 +25,8 @@
           ],
           "expected": 22
         }
-      ]
+      ],
+      "signature": "def calculate_box_surface_area(length, width, height):\n"
     },
     {
       "task_id": "ARITH-02",
@@ -51,7 +52,8 @@
           ],
           "expected": 75
         }
-      ]
+      ],
+      "signature": "def calculate_water_bill(usage):\n"
     },
     {
       "task_id": "COND-01",
@@ -83,7 +85,8 @@
           ],
           "expected": false
         }
-      ]
+      ],
+      "signature": "def is_valid_triangle(a, b, c):\n"
     },
     {
       "task_id": "COND-02",
@@ -121,7 +124,8 @@
           ],
           "expected": "F"
         }
-      ]
+      ],
+      "signature": "def grade_from_score(score):\n"
     },
     {
       "task_id": "STR-01",
@@ -153,7 +157,8 @@
           ],
           "expected": true
         }
-      ]
+      ],
+      "signature": "def has_balanced_parentheses(text):\n"
     },
     {
       "task_id": "STR-02",
@@ -189,7 +194,8 @@
           ],
           "expected": 0
         }
-      ]
+      ],
+      "signature": "def count_direction_changes(directions):\n"
     },
     {
       "task_id": "LIST-01",
@@ -230,7 +236,8 @@
           ],
           "expected": 2
         }
-      ]
+      ],
+      "signature": "def count_adjacent_duplicates(items):\n"
     },
     {
       "task_id": "LIST-02",
@@ -269,7 +276,8 @@
           ],
           "expected": 0
         }
-      ]
+      ],
+      "signature": "def longest_increasing_streak(numbers):\n"
     },
     {
       "task_id": "SEARCH-01",
@@ -307,7 +315,8 @@
           ],
           "expected": 2
         }
-      ]
+      ],
+      "signature": "def find_peak_index(numbers):\n"
     },
     {
       "task_id": "INTERVAL-01",
@@ -377,7 +386,8 @@
           ],
           "expected": []
         }
-      ]
+      ],
+      "signature": "def merge_intervals(intervals):\n"
     },
     {
       "task_id": "SEQ-01",
@@ -420,7 +430,8 @@
           ],
           "expected": true
         }
-      ]
+      ],
+      "signature": "def is_alternating_parity(numbers):\n"
     },
     {
       "task_id": "SEARCH-02",
@@ -460,7 +471,8 @@
           ],
           "expected": -1
         }
-      ]
+      ],
+      "signature": "def find_first_valley_index(numbers):\n"
     }
   ]
 }
