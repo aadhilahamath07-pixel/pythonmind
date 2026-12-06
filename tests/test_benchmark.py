@@ -28,12 +28,12 @@ def test_benchmark_function_names_do_not_duplicate_repository_corpus_names():
     corpus_names = set()
     for corpus_file in (ROOT / "data").glob("*.txt"):
         content = corpus_file.read_text(encoding="utf-8")
-        corpus_names.update(re.findall(r"^\s*def\s+([A-Za-z_]\w*)\s*\(", content, re.MULTILINE))
+        corpus_names.update(re.findall(r"^\\s*def\\s+([A-Za-z_]\\w*)\\s*\\(", content, re.MULTILINE))
     assert benchmark_names.isdisjoint(corpus_names)
 
 
 def test_valid_function_passes_all_checks():
-    source = "def add_values(a, b):\n    return a + b\n"
+    source = "def add_values(a, b):\\n    return a + b\\n"
     compiled, error = validate_generated_source(source, "add_values")
     assert error is None
     assert compiled is not None
@@ -46,13 +46,23 @@ def test_valid_function_passes_all_checks():
 
 
 def test_syntax_error_is_rejected():
-    tree, error = parse_generated_source("def broken(:\n    pass")
+    tree, error = parse_generated_source("def broken(:\\n    pass")
     assert tree is None
     assert error.startswith("SyntaxError:")
 
 
+def test_compile_time_invalid_signature_is_counted_as_syntax_invalid():
+    source = "def broken(value, value):\\n    return value\\n"
+    tree, error = parse_generated_source(source)
+    compiled, policy_error = validate_generated_source(source, "broken")
+    assert tree is None
+    assert error.startswith("SyntaxError:")
+    assert compiled is None
+    assert policy_error.startswith("SyntaxError:")
+
+
 def test_syntactically_valid_but_disallowed_code_is_not_called_a_syntax_error():
-    source = "import os\ndef task():\n    return 1\n"
+    source = "import os\\ndef task():\\n    return 1\\n"
     tree, error = parse_generated_source(source)
     compiled, policy_error = validate_generated_source(source, "task")
     assert tree is not None
@@ -62,14 +72,14 @@ def test_syntactically_valid_but_disallowed_code_is_not_called_a_syntax_error():
 
 
 def test_attribute_access_and_unapproved_calls_are_rejected():
-    attribute_code = "def task(value):\n    return value.__class__\n"
-    call_code = "def task(value):\n    return open(value)\n"
+    attribute_code = "def task(value):\\n    return value.__class__\\n"
+    call_code = "def task(value):\\n    return open(value)\\n"
     assert validate_generated_source(attribute_code, "task")[0] is None
     assert validate_generated_source(call_code, "task")[0] is None
 
 
 def test_wrong_answer_is_execution_success_but_not_functional_success():
-    source = "def square(value):\n    return value + value\n"
+    source = "def square(value):\\n    return value + value\\n"
     compiled, error = validate_generated_source(source, "square")
     assert error is None
     execution_ok, functional_ok, run_error = run_function(
@@ -81,7 +91,7 @@ def test_wrong_answer_is_execution_success_but_not_functional_success():
 
 
 def test_unknown_function_calls_are_rejected():
-    source = "def task(value):\n    return open(value)\n"
+    source = "def task(value):\\n    return open(value)\\n"
     compiled, error = validate_generated_source(source, "task")
     assert compiled is None
     assert "approved built-in" in error
