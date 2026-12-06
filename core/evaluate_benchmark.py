@@ -19,7 +19,7 @@ from core.model import PythonMindModel
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BENCHMARK = ROOT / "benchmarks" / "v1" / "tasks.json"
-DEFAULT_TOKENIZER = ROOT / "tokenizer" / "pythonmind_bpe.json"
+DEFAULT_TOKENIZER = ROOT / "tokenizer" / "pythonmind_targeted_bpe.json"
 
 SAFE_BUILTINS = {
     "abs": abs, "all": all, "any": any, "enumerate": enumerate, "set": set,
