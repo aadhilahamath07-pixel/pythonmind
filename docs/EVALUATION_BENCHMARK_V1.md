@@ -72,3 +72,22 @@ OS/container sandbox with strict resource, filesystem, network, and time limits.
 Treat v1 tasks as fixed once results are published. Add future tasks under a
 new benchmark version rather than silently changing v1. Keep benchmark files
 out of training and validation datasets.
+
+
+## Prompt-strategy diagnostic
+
+The v1 evaluator runs each task in two separate modes against the same
+checkpoint and test cases:
+
+- **Name-only:** the original incomplete prefix, for example `def longest_increasing_streak(`. The model must generate the parameters, function header completion, and body.
+- **Full-signature:** a supplied function signature ending in `):\n`. The model generates the body after the signature. This isolates some of the signature-completion burden; it is not a pure body-only comparison if the model's training format differs from this prompt format.
+
+For each generated sample, the JSON report records the generated token count
+and whether generation stopped on `[EOS]` or reached the configured token
+limit. Compare syntax, execution, and functional rates across the two modes.
+If full-signature prompting improves results, signature completion is one
+contributor to the failure; it does not by itself prove that the model's
+underlying reasoning is strong.
+
+The benchmark report contains model-generated code. Review it before running
+or sharing it. The evaluator's AST restrictions are guardrails only.
