@@ -1,17 +1,17 @@
-# PYTHONMIND
+# PythonMind
 
-> An experimental Python-specialized Small Language Model (SLM) and AI programming assistant research project.
+> A Python coding assistant with a from-scratch research model and a compact pretrained code-model option.
 
-PythonMind is being developed in two clearly separated tracks:
+PythonMind has two separate model tracks:
 
 - **PythonMind Core:** a small decoder-only Transformer implemented in PyTorch from scratch for learning and controlled experiments.
-- **PythonMind Pro (planned):** a practical assistant track that may adapt a compact pretrained code model. Any selected model, training data, and license will be documented before integration.
+- **PythonMind Pro:** an assistant powered by `Qwen/Qwen2.5-Coder-0.5B-Instruct` (Apache-2.0). This is a pretrained third-party model integrated into this project, not a model trained from scratch by PythonMind.
 
-The Core model is an experimental research baseline, not yet a reliable general-purpose Python coding assistant.
+Core checkpoints are experimental research models and are not reliable general-purpose coding assistants. Pro is the recommended model for the local chat application.
 
 ## Current implementation
 
-The repository currently includes:
+The repository includes:
 
 - A custom decoder-only Transformer with token and positional embeddings.
 - Multi-head causal self-attention, feed-forward blocks, residual connections, and layer normalization.
@@ -19,6 +19,7 @@ The repository currently includes:
 - Dataset preparation, train/validation splits, and training scripts.
 - Baseline, combined-data, targeted-data, and Config C/D/E experiment scripts and checkpoints.
 - Generation, validation-loss evaluation, unseen-task evaluation, and diagnostic scripts.
+- A Streamlit chat interface, command-line generation tool, and FastAPI inference endpoints.
 
 The current small-scale experiments exposed a substantial generalization gap: the model can fit parts of its training corpus but does not yet consistently generate syntactically and functionally correct code for unseen prompts. See [the development roadmap](docs/ROADMAP.md) and [architecture notes](docs/architecture.md).
 
@@ -37,45 +38,66 @@ pythonmind/
 ├── data/           # Training, validation, and unseen-test datasets
 ├── checkpoints/    # Experimental model checkpoints
 ├── docs/           # Architecture and roadmap
+├── app.py          # Streamlit chat application
+├── api.py          # FastAPI inference service
 ├── requirements.txt
 └── README.md
 ```
 
-## Running the current code
+## Run locally on Windows (Command Prompt)
 
-Install dependencies in a virtual environment. Install a PyTorch build suitable for your machine from the official PyTorch instructions, then install the remaining project dependencies:
+These steps use **Command Prompt (`cmd.exe`)**. Install Git and Python 3.12 first, and confirm the Python launcher command `py` is available.
 
-```bash
-pip install -r requirements.txt
+### 1. Clone the repository
+
+```cmd
+git clone https://github.com/aadhilahamath07-pixel/pythonmind.git
+cd pythonmind
 ```
 
-Run commands from the repository root so the relative data and tokenizer paths resolve correctly. For example:
+### 2. Create and activate a virtual environment
 
-```bash
-py -3.12 -m core.cli "Write a Python function that reverses a string."
-py -3.12 -m core.cli "Write a palindrome function." --model pro --seed 42
-py -3.12 -m core.evaluate_unseen
+```cmd
+py -3.12 -m venv .venv
+call .venv\Scripts\activate.bat
 ```
 
-To start the local inference API:
+When activated, `(.venv)` appears at the start of the command prompt.
 
-```bash
-py -3.12 -m uvicorn api:app --host 127.0.0.1 --port 8000
+### 3. Install dependencies
+
+```cmd
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-`GET /health` checks availability, `GET /models` lists checkpoints, and `POST /generate`
-accepts a JSON prompt and generation settings. This API does not execute model output.
+If PyTorch installation fails for your Windows setup or hardware, use the [official PyTorch install selector](https://pytorch.org/get-started/locally/) to install the appropriate build, then rerun the requirements command.
 
-To start the Streamlit chat interface:
+### 4. Start the chat app
 
-```bash
-py -3.12 -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```cmd
+python -m streamlit run app.py
 ```
 
-The default `pro` model is `Qwen/Qwen2.5-Coder-0.5B-Instruct`, an Apache-2.0 licensed
-0.5B pretrained code model. Its weights are downloaded automatically by Hugging Face
-Transformers on first use and cached locally. The original from-scratch checkpoints remain
-available through names such as `core`, `config-c`, `config-d`, and `config-e`.
+Open the local URL printed by Streamlit, usually `http://localhost:8501`. On the first request using PythonMind Pro, Transformers downloads the pretrained model, so an internet connection is required for that first download. Later runs use the local cache.
+
+### Optional: run the API
+
+Open another Command Prompt, go to the `pythonmind` folder, and activate the virtual environment before running:
+
+```cmd
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/docs` to try the API. `GET /health` checks availability, `GET /models` lists available models, and `POST /generate` accepts prompts and generation settings. The API does not execute generated code.
+
+### Optional: use the command line
+
+```cmd
+python -m core.cli "Write a Python function that reverses a string." --model pro
+```
+
+Run commands from the repository root. The chat app uses the pretrained `pro` model by default. From-scratch experimental checkpoints are available through names such as `core`, `config-c`, `config-d`, and `config-e`.
 
 Training scripts are experiment-specific. Read the configuration constants and dataset paths in a script before running it; training can overwrite its configured checkpoint.
 
@@ -96,8 +118,8 @@ Generated code is untrusted. The current experimental evaluator is intended only
 - Improve reproducible evaluation and broaden the unseen-task test set.
 - Improve dataset diversity and reduce memorization.
 - Compare controlled training configurations using the same splits and metrics.
-- Evaluate compact pretrained code models separately for the planned Pro track.
-- Build an inference API and user interface only after the model behavior is sufficiently characterized.
+- Evaluate compact pretrained code models separately from the Core track.
+- Improve the inference API and user interface as model behavior is characterized.
 - Document hardware, latency, model size, and functional test results.
 
 ## Responsible use
