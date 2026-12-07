@@ -5,9 +5,11 @@
 numpy
 torch
 tokenizers
-transformers
+transformers>=4.46,<6
+safetensors
 datasets
 fastapi
 uvicorn[standard]
 pydantic
 pytest
+streamlit

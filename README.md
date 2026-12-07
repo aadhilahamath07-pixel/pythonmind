@@ -52,9 +52,30 @@ pip install -r requirements.txt
 Run commands from the repository root so the relative data and tokenizer paths resolve correctly. For example:
 
 ```bash
-python -m core.generate
-python -m core.evaluate_unseen
+py -3.12 -m core.cli "Write a Python function that reverses a string."
+py -3.12 -m core.cli "Write a palindrome function." --model pro --seed 42
+py -3.12 -m core.evaluate_unseen
 ```
+
+To start the local inference API:
+
+```bash
+py -3.12 -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+`GET /health` checks availability, `GET /models` lists checkpoints, and `POST /generate`
+accepts a JSON prompt and generation settings. This API does not execute model output.
+
+To start the Streamlit chat interface:
+
+```bash
+py -3.12 -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+The default `pro` model is `Qwen/Qwen2.5-Coder-0.5B-Instruct`, an Apache-2.0 licensed
+0.5B pretrained code model. Its weights are downloaded automatically by Hugging Face
+Transformers on first use and cached locally. The original from-scratch checkpoints remain
+available through names such as `core`, `config-c`, `config-d`, and `config-e`.
 
 Training scripts are experiment-specific. Read the configuration constants and dataset paths in a script before running it; training can overwrite its configured checkpoint.
 
