@@ -34,8 +34,10 @@ This roadmap tracks repository implementation, not learning topics alone. A task
 
 ## Phase 4 — PythonMind Pro research track
 
-- [ ] Review compact pretrained code models and their licenses
-- [ ] Record model and dataset provenance
+- [x] Review compact pretrained code models and their licenses
+- [x] Record model and dataset provenance
+- [x] Integrate a 0.5B pretrained code model as the usable default
+- [ ] Add a reproducible Pro accuracy report
 - [ ] Establish a baseline before any fine-tuning
 - [ ] Evaluate parameter-efficient fine-tuning such as LoRA
 - [ ] Compare the adapted model with its unmodified baseline
