@@ -26,9 +26,31 @@ The current small-scale experiments exposed a substantial generalization gap: th
 
 ## Architecture
 
+### PythonMind Core — Transformer internals
+
+The Core track is a from-scratch educational decoder-only Transformer. This visual shows the conceptual path from input text through tokenization, embeddings, decoder blocks, and autoregressive generation.
+
+<p align="center">
+  <img src="docs/visuals/pythonmind-transformer.svg" alt="Detailed PythonMind Transformer architecture" width="100%"/>
+</p>
+
+### Causal self-attention — why future tokens are masked
+
+At each sequence position, causal attention permits access to the current and earlier tokens, but not future tokens. The matrix below is an illustrative mask, not a measured attention-weight heatmap.
+
+<p align="center">
+  <img src="docs/visuals/causal-attention.svg" alt="Illustration of causal self-attention mask" width="100%"/>
+</p>
+
+### Inference flow
+
 `Prompt → Tokenizer → Token IDs → Embeddings → Transformer → Logits → Decoding → Generated text`
 
-The Core model uses a compact decoder-only Transformer. The current experimental configuration has used an embedding dimension of 64, four attention heads, two Transformer blocks, and a vocabulary of up to 800 tokens. Exact settings are stored with individual experiment scripts and checkpoints; do not assume every checkpoint uses identical settings.
+The application keeps two model tracks distinct:
+
+- **PythonMind Core:** compact decoder-only Transformer implemented in PyTorch from scratch for learning and controlled experiments.
+- **PythonMind Pro:** integrated pretrained code model, `Qwen/Qwen2.5-Coder-0.5B-Instruct`; it is not a model trained from scratch by PythonMind.
+
 
 ## Repository structure
 
