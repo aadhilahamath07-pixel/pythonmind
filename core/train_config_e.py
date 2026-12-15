@@ -9,6 +9,7 @@ from tokenizers import Tokenizer
 from torch.utils.data import DataLoader, TensorDataset
 
 from core.model import PythonMindModel
+from core.experiment_history import append_epoch
 
 
 # ==========================================
@@ -253,6 +254,11 @@ def train():
             model,
             validation_loader,
             loss_function
+        )
+
+        append_epoch(
+            "Config E", epoch, train_loss, train_accuracy,
+            validation_loss, validation_accuracy
         )
 
         if train_loss < best_training_loss:
