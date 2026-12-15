@@ -78,17 +78,17 @@
  <text x="730" y="300" class="cardtitle">Repeated Transformer blocks</text>
  <text x="730" y="330" class="micro">Each block refines the contextual representation.</text>
  <rect x="738" y="366" width="424" height="126" rx="17" fill="#132d49" stroke="#328bc4" stroke-width="2"/>
- <text x="766" y="401" class="step" fill="#6bd8fa">ATTENTION SUBLAYER</text>
- <text x="766" y="441" class="cardtitle">Causal multi-head attention</text>
- <text x="766" y="469" class="body">Q · K · V projections + causal mask</text>
+ <text x="766" y="401" class="step" fill="#6bd8fa">PRE-LN ATTENTION SUBLAYER</text>
+ <text x="766" y="441" class="cardtitle">LayerNorm → causal attention</text>
+ <text x="766" y="469" class="body">Q · K · V + causal mask · residual add</text>
  <path d="M950 492V520" class="wire"/>
  <rect x="738" y="530" width="424" height="100" rx="17" fill="#20294b" stroke="#7772d9" stroke-width="2"/>
- <text x="766" y="566" class="step" fill="#b6b1ff">FEED-FORWARD SUBLAYER</text>
- <text x="766" y="603" class="cardtitle">Non-linear transformation</text>
+ <text x="766" y="566" class="step" fill="#b6b1ff">PRE-LN FEED-FORWARD SUBLAYER</text>
+ <text x="766" y="603" class="cardtitle">LayerNorm → feed-forward</text>
  <path d="M950 630V656" class="wire"/>
  <rect x="738" y="666" width="424" height="68" rx="15" fill="#103b3a" stroke="#19aa91" stroke-width="2"/>
- <text x="766" y="695" class="step" fill="#78ead8">RESIDUAL + NORMALIZATION</text>
- <text x="766" y="719" class="body">Skip connections · LayerNorm</text>
+ <text x="766" y="695" class="step" fill="#78ead8">RESIDUAL PATHS</text>
+ <text x="766" y="719" class="body">Residual add follows each sublayer</text>
  <text x="950" y="788" text-anchor="middle" class="micro">Block repeated according to model configuration</text>
 </g>
 <path d="M1200 485H1238" class="wire"/>
