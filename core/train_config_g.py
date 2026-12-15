@@ -142,7 +142,8 @@ def encode_prompted_samples(functions, tokenizer, split_name):
             continue
 
         for prompt_type in ("name_only", "full_signature"):
-            prompt = function[f"{prompt_type if prompt_type == 'name_only' else 'signature'}_prompt"]
+            prompt_key = "name_prompt" if prompt_type == "name_only" else "signature_prompt"
+            prompt = function[prompt_key]
             if not source.startswith(prompt):
                 raise ValueError(f"{function['name']}: prompt is not a source prefix")
 
