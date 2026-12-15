@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="t d">
+<title id="t">PythonMind Core — Transformer internals</title><desc id="d">Technical infographic showing tokenization, token and position embeddings, stacked decoder blocks with causal multi-head attention and feed-forward networks, then logits and autoregressive generation.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111F"/><stop offset="1" stop-color="#102A43"/></linearGradient>
+ <linearGradient id="cyan"><stop stop-color="#328BFF"/><stop offset="1" stop-color="#00D6B0"/></linearGradient>
+ <linearGradient id="violet"><stop stop-color="#786BFF"/><stop offset="1" stop-color="#36B8E8"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#55DCCB"/></marker>
+</defs>
+<rect width="1440" height="900" rx="28" fill="url(#bg)"/>
+<circle cx="1280" cy="120" r="170" fill="#00C9A7" opacity=".07" filter="url(#glow)"/>
+<text x="58" y="70" fill="#63DDF2" font-family="Arial" font-size="18" font-weight="700" letter-spacing="4">PYTHONMIND CORE / MODEL ANATOMY</text>
+<text x="58" y="125" fill="#F0F6FC" font-family="Arial" font-size="38" font-weight="700">Inside a decoder-only Transformer</text>
+<text x="58" y="162" fill="#9FB4C9" font-family="Arial" font-size="19">Conceptual view of the PyTorch Core inference path · not to scale</text>
+<!-- input tokens -->
+<g font-family="Arial">
+ <text x="65" y="230" fill="#72DDF2" font-size="15" font-weight="700" letter-spacing="2">01 / TEXT → TOKENS</text>
+ <rect x="62" y="250" width="260" height="92" rx="16" fill="#122B43" stroke="#367EAC" stroke-width="2"/>
+ <text x="82" y="282" fill="#F1F6FC" font-size="18" font-weight="700">"print(2 + 2)"</text>
+ <g font-size="14" font-weight="700">
+  <rect x="82" y="298" width="55" height="28" rx="7" fill="#1D5274"/><text x="109" y="317" text-anchor="middle" fill="#EAF6FF">print</text>
+  <rect x="143" y="298" width="40" height="28" rx="7" fill="#1D5274"/><text x="163" y="317" text-anchor="middle" fill="#EAF6FF">(2</text>
+  <rect x="189" y="298" width="40" height="28" rx="7" fill="#1D5274"/><text x="209" y="317" text-anchor="middle" fill="#EAF6FF">+</text>
+  <rect x="235" y="298" width="62" height="28" rx="7" fill="#1D5274"/><text x="266" y="317" text-anchor="middle" fill="#EAF6FF">2)</text>
+ </g>
+ <path d="M322 296 H365" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
+ <text x="385" y="230" fill="#72DDF2" font-size="15" font-weight="700" letter-spacing="2">02 / VECTOR REPRESENTATION</text>
+ <rect x="382" y="250" width="270" height="92" rx="16" fill="#122B43" stroke="#367EAC" stroke-width="2"/>
+ <text x="402" y="282" fill="#F1F6FC" font-size="18" font-weight="700">Token embedding</text>
+ <text x="402" y="312" fill="#AFC4D8" font-size="15">+ positional information</text>
+ <path d="M652 296 H694" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
+ <!-- transformer stack -->
+ <text x="715" y="230" fill="#72DDF2" font-size="15" font-weight="700" letter-spacing="2">03 / DECODER BLOCKS</text>
+ <rect x="710" y="250" width="430" height="390" rx="20" fill="#0C1D30" stroke="#2B5878" stroke-width="2"/>
+ <text x="735" y="284" fill="#C9D9E8" font-size="16" font-weight="700">Repeated N × Transformer block</text>
+ <rect x="744" y="306" width="360" height="105" rx="14" fill="#142E4B" stroke="#368BFF" stroke-width="2"/>
+ <text x="764" y="339" fill="#69D8FF" font-size="15" font-weight="700">ATTENTION SUBLAYER</text>
+ <text x="764" y="371" fill="#F1F6FC" font-size="22" font-weight="700">Causal multi-head attention</text>
+ <text x="764" y="393" fill="#AFC4D8" font-size="14">Q · K · V projections / causal mask</text>
+ <path d="M924 411 V435" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
+ <rect x="744" y="442" width="360" height="74" rx="14" fill="#1D2850" stroke="#786BFF" stroke-width="2"/>
+ <text x="764" y="472" fill="#B7B1FF" font-size="15" font-weight="700">FEED-FORWARD NETWORK</text>
+ <text x="764" y="497" fill="#F1F6FC" font-size="19" font-weight="700">Non-linear feature transformation</text>
+ <path d="M924 516 V540" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
+ <rect x="744" y="547" width="360" height="65" rx="14" fill="#123C43" stroke="#00C9A7" stroke-width="2"/>
+ <text x="764" y="575" fill="#7DE9D7" font-size="15" font-weight="700">RESIDUAL + NORMALIZATION</text>
+ <text x="764" y="597" fill="#D9F8F2" font-size="17">Skip connections · LayerNorm</text>
+ <path d="M1140 445 H1184" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
+ <!-- output -->
+ <text x="1200" y="230" fill="#72DDF2" font-size="15" font-weight="700" letter-spacing="2">04 / PREDICT</text>
+ <rect x="1195" y="250" width="190" height="92" rx="16" fill="#123C43" stroke="#00C9A7" stroke-width="2"/>
+ <text x="1215" y="285" fill="#F1F6FC" font-size="19" font-weight="700">Logits</text>
+ <text x="1215" y="313" fill="#AFC4D8" font-size="14">Vocabulary scores</text>
+ <path d="M1290 342 V382" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
+ <rect x="1195" y="390" width="190" height="92" rx="16" fill="#123C43" stroke="#00C9A7" stroke-width="2"/>
+ <text x="1215" y="425" fill="#F1F6FC" font-size="18" font-weight="700">Decode</text>
+ <text x="1215" y="453" fill="#AFC4D8" font-size="14">Select next token</text>
+ <path d="M1290 482 V520" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
+ <rect x="1195" y="528" width="190" height="92" rx="16" fill="#123C43" stroke="#00C9A7" stroke-width="2"/>
+ <text x="1215" y="563" fill="#F1F6FC" font-size="18" font-weight="700">Generated text</text>
+ <text x="1215" y="591" fill="#AFC4D8" font-size="14">Repeat autoregressively</text>
+</g>
+<!-- bottom detail band -->
+<path d="M60 690 H1380" stroke="#29465F" stroke-width="2"/>
+<text x="62" y="735" fill="#63DDF2" font-family="Arial" font-size="16" font-weight="700" letter-spacing="2">WHAT HAPPENS INSIDE ATTENTION?</text>
+<g font-family="Arial">
+ <rect x="62" y="760" width="380" height="85" rx="14" fill="#102840" stroke="#2F6A91"/>
+ <text x="84" y="793" fill="#F0F6FC" font-size="20" font-weight="700">Q · K · V</text><text x="84" y="820" fill="#AFC4D8" font-size="15">Queries, keys and values are projected</text>
+ <rect x="470" y="760" width="380" height="85" rx="14" fill="#102840" stroke="#2F6A91"/>
+ <text x="492" y="793" fill="#F0F6FC" font-size="20" font-weight="700">Causal mask</text><text x="492" y="820" fill="#AFC4D8" font-size="15">Each position can only use past/current tokens</text>
+ <rect x="878" y="760" width="500" height="85" rx="14" fill="#102840" stroke="#2F6A91"/>
+ <text x="900" y="793" fill="#F0F6FC" font-size="20" font-weight="700">Multiple heads</text><text x="900" y="820" fill="#AFC4D8" font-size="15">Different learned projections capture different relationships</text>
+</g>
+</svg>
