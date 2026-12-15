@@ -42,6 +42,22 @@ At each sequence position, causal attention permits access to the current and ea
   <img src="docs/visuals/causal-attention.svg" alt="Illustration of causal self-attention mask" width="100%"/>
 </p>
 
+### Multi-head attention — tensor-level view
+
+The implementation projects the 64-wide input into packed Q/K/V vectors, splits each into four 16-dimensional heads, applies a causal mask, concatenates the head outputs, and projects back to 64 dimensions. This is an implementation-grounded dataflow diagram; head colors do not imply learned semantic roles.
+
+<p align="center">
+  <img src="docs/visuals/multi-head-attention.svg" alt="PythonMind four-head causal attention tensor flow" width="100%"/>
+</p>
+
+### Application architecture — Core and Pro remain separate
+
+The Streamlit UI and FastAPI service are separate entry points into the shared inference layer. Model selection then routes to either the experimental from-scratch Core checkpoint or the pretrained Pro model. Generated code is returned as text; the API does not execute it.
+
+<p align="center">
+  <img src="docs/visuals/application-architecture.svg" alt="PythonMind application architecture showing UI, API, inference layer and distinct Core and Pro tracks" width="100%"/>
+</p>
+
 ### Inference flow
 
 `Prompt → Tokenizer → Token IDs → Embeddings → Transformer → Logits → Decoding → Generated text`
