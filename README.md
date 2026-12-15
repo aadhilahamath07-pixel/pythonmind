@@ -29,7 +29,7 @@
 | Built for learning, architecture experiments and controlled evaluation. | Pretrained third-party model used as the recommended assistant. |
 | Experimental checkpoints; not a reliable general-purpose coding model. | Not trained from scratch by PythonMind. |
 
-**Repository navigation** · [Implementation](#current-implementation) · [Architecture](#architecture) · [Experiments](#experiment-results) · [Setup](#run-locally-on-windows-command-prompt) · [Evaluation](#evaluation-principles) · [Roadmap](#planned-work)
+**Repository navigation** · [Implementation](#current-implementation) · [Architecture](#architecture) · [Experiments](#experiment-results) · [Tests](#quality-checks) · [Setup](#run-locally-on-windows-command-prompt) · [Evaluation](#evaluation-principles) · [Roadmap](#planned-work)
 
 ---
 
@@ -173,6 +173,24 @@ python -m core.cli "Write a Python function that reverses a string." --model pro
 Run commands from the repository root. The chat app uses the pretrained `pro` model by default. From-scratch experimental checkpoints are available through names such as `core`, `config-c`, `config-d`, and `config-e`.
 
 Training scripts are experiment-specific. Read the configuration constants and dataset paths in a script before running it; training can overwrite its configured checkpoint.
+
+## Quality checks
+
+Run the automated CPU-friendly test suite from the repository root:
+
+```cmd
+python -m pip install pytest torch tokenizers
+python -m pytest -q
+```
+
+The tests cover:
+- Transformer output dimensions, context-length boundaries, finite outputs, and gradient flow.
+- Causal attention behavior and attention-block configuration.
+- Loading all saved BPE tokenizer artifacts, required special-token IDs, and Python-source round trips.
+- Checkpoint loading, evaluation mode, missing files, and checkpoint/tokenizer vocabulary mismatches.
+- Benchmark task integrity, prompt construction, syntax validation, and controlled functional checks.
+
+GitHub Actions runs the test suite on pushes to `main` and pull requests targeting `main`. The workflow also runs the existing Config E benchmark prompt comparison as a separate CI step.
 
 ## Evaluation principles
 
