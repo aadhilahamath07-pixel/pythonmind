@@ -2,7 +2,7 @@ name: Python tests
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "experiment/config-f-regularized-training"]
   push:
     branches: [main, "improve/**", "feature/**"]
 
