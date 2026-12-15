@@ -66,6 +66,17 @@ jobs:
           --max-new-tokens 100
           --report reports/config_f_benchmark_v1.json
 
+      - name: Train Config F.1 targeted completion model
+        run: python -m core.train_config_f1
+
+      - name: Evaluate Config F.1 on unseen benchmark v1
+        run: >-
+          python -m core.evaluate_benchmark
+          --checkpoint checkpoints/pythonmind_config_f1.pt
+          --tokenizer tokenizer/pythonmind_targeted_bpe.json
+          --max-new-tokens 100
+          --report reports/config_f1_benchmark_v1.json
+
       - name: Trace Config E and F generation
         run: >-
           python -m core.diagnose_generation
@@ -84,6 +95,10 @@ jobs:
             reports/config_f_training_history.csv
             reports/config_e_benchmark_v1.json
             reports/config_f_benchmark_v1.json
+            checkpoints/pythonmind_config_f1.pt
+            reports/config_f1_training_history.csv
+            reports/config_f1_data_audit.json
+            reports/config_f1_benchmark_v1.json
             reports/generation_diagnostics_v1.json
             reports/targeted_corpus_audit_v1.json
           if-no-files-found: error
