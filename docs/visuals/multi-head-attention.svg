@@ -1,49 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="t d">
-<title id="t">PythonMind four-head causal attention dataflow</title><desc id="d">Implementation-grounded diagram of a 64-dimensional token stream projected into query, key and value tensors, split into four 16-dimensional causal attention heads, concatenated and output-projected. Includes the causal mask and tensor shapes.</desc>
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111F"/><stop offset="1" stop-color="#142B46"/></linearGradient>
- <linearGradient id="cyan"><stop stop-color="#2488FF"/><stop offset="1" stop-color="#00C9A7"/></linearGradient>
- <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#63DCCB"/></marker>
- <style>
- .h{font:700 34px Arial;fill:#F2F7FC}.sub{font:18px Arial;fill:#AFC2D5}.cap{font:700 15px Arial;letter-spacing:2px;fill:#65DDF1}.label{font:700 19px Arial;fill:#F1F6FC}.small{font:15px Arial;fill:#B7C9D9}.tiny{font:13px Arial;fill:#91A9BF}.wire{stroke:#63DCCB;stroke-width:3;fill:none;marker-end:url(#a)}.panel{fill:#10263C;stroke:#2E5878;stroke-width:2}.head{fill:#132D49;stroke:#4388B9;stroke-width:2}
- </style>
-</defs>
-<rect width="1440" height="900" rx="28" fill="url(#bg)"/>
-<text x="58" y="64" class="cap">PYTHONMIND CORE / ATTENTION MECHANICS</text>
-<text x="58" y="112" class="h">One sequence. Four attention heads. One merged representation.</text>
-<text x="58" y="148" class="sub">Mirrors core/self_attention.py · configured example: embedding_dim = 64, num_heads = 4</text>
-<!-- input + qkv -->
-<rect x="60" y="205" width="205" height="130" rx="16" class="panel"/>
-<text x="82" y="242" class="cap">INPUT</text><text x="82" y="278" class="label">X</text><text x="82" y="307" class="small">[B, T, 64]</text>
-<path d="M265 270H320" class="wire"/>
-<rect x="330" y="205" width="240" height="130" rx="16" class="panel"/>
-<text x="352" y="242" class="cap">JOINT PROJECTION</text><text x="352" y="278" class="label">Linear(64 → 192)</text><text x="352" y="307" class="small">Q, K, V packed together</text>
-<path d="M570 270H625" class="wire"/>
-<rect x="635" y="205" width="205" height="130" rx="16" class="panel"/>
-<text x="657" y="242" class="cap">RESHAPE + SPLIT</text><text x="657" y="278" class="label">4 heads × 16</text><text x="657" y="307" class="small">Q / K / V per head</text>
-<path d="M840 270H895" class="wire"/>
-<text x="915" y="198" class="cap">PARALLEL ATTENTION HEADS</text>
-<!-- four heads -->
-<rect x="905" y="220" width="260" height="88" rx="14" class="head"/><text x="927" y="249" class="cap">HEAD 1</text><text x="927" y="275" class="label">Qᵢ Kᵢᵀ / √16</text><text x="927" y="295" class="tiny">softmax(masked scores) × Vᵢ</text><rect x="905" y="332" width="260" height="88" rx="14" class="head"/><text x="927" y="361" class="cap">HEAD 2</text><text x="927" y="387" class="label">Qᵢ Kᵢᵀ / √16</text><text x="927" y="407" class="tiny">softmax(masked scores) × Vᵢ</text><rect x="905" y="444" width="260" height="88" rx="14" class="head"/><text x="927" y="473" class="cap">HEAD 3</text><text x="927" y="499" class="label">Qᵢ Kᵢᵀ / √16</text><text x="927" y="519" class="tiny">softmax(masked scores) × Vᵢ</text><rect x="905" y="556" width="260" height="88" rx="14" class="head"/><text x="927" y="585" class="cap">HEAD 4</text><text x="927" y="611" class="label">Qᵢ Kᵢᵀ / √16</text><text x="927" y="631" class="tiny">softmax(masked scores) × Vᵢ</text>
-<path d="M1165 264H1205M1165 376H1205M1165 488H1205M1165 600H1205" stroke="#63DCCB" stroke-width="2" fill="none"/>
-<path d="M1205 264V600M1205 432H1240" stroke="#63DCCB" stroke-width="3" fill="none"/>
-<path d="M1240 432H1270" class="wire"/>
-<rect x="1280" y="365" width="120" height="135" rx="16" class="panel"/>
-<text x="1300" y="405" class="cap">MERGE</text><text x="1300" y="438" class="label">Concat</text><text x="1300" y="466" class="small">64 dims</text>
-<!-- lower process -->
-<path d="M1340 500V675H1165" class="wire"/>
-<rect x="925" y="650" width="240" height="105" rx="16" class="panel"/>
-<text x="948" y="688" class="cap">OUTPUT PROJECTION</text><text x="948" y="721" class="label">Linear(64 → 64)</text><text x="948" y="742" class="tiny">Mixes information across heads</text>
-<path d="M925 702H865" class="wire"/>
-<rect x="625" y="650" width="230" height="105" rx="16" class="panel"/>
-<text x="648" y="688" class="cap">ATTENTION OUTPUT</text><text x="648" y="721" class="label">[B, T, 64]</text><text x="648" y="742" class="tiny">Same width as input stream</text>
-<!-- causal mask panel -->
-<rect x="60" y="405" width="500" height="350" rx="18" class="panel"/>
-<text x="86" y="447" class="cap">CAUSAL CONSTRAINT / APPLIES TO EVERY HEAD</text>
-<text x="86" y="480" class="label">Future positions are blocked before softmax</text>
-<rect x="100" y="520" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="122" y="542" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="155" y="520" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="177" y="542" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="210" y="520" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="232" y="542" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="265" y="520" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="287" y="542" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="320" y="520" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="342" y="542" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="100" y="562" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="122" y="584" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="155" y="562" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="177" y="584" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="210" y="562" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="232" y="584" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="265" y="562" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="287" y="584" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="320" y="562" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="342" y="584" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="100" y="604" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="122" y="626" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="155" y="604" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="177" y="626" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="210" y="604" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="232" y="626" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="265" y="604" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="287" y="626" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="320" y="604" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="342" y="626" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="100" y="646" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="122" y="668" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="155" y="646" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="177" y="668" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="210" y="646" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="232" y="668" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="265" y="646" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="287" y="668" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="320" y="646" width="44" height="32" rx="5" fill="#26384B" stroke="#3C5368"/><text x="342" y="668" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#91A5B8">×</text><rect x="100" y="688" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="122" y="710" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="155" y="688" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="177" y="710" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="210" y="688" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="232" y="710" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="265" y="688" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="287" y="710" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text><rect x="320" y="688" width="44" height="32" rx="5" fill="#137E78" stroke="#36D7C0"/><text x="342" y="710" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#E7FFFA">✓</text>
-<text x="100" y="760" class="tiny">Rows = query positions · columns = key positions</text>
-<text x="360" y="545" class="small">✓ visible</text><text x="360" y="572" class="small">× masked</text><text x="360" y="624" class="small">Scores above</text><text x="360" y="648" class="small">diagonal are set</text><text x="360" y="672" class="small">to dtype minimum.</text>
-<text x="60" y="825" class="small">Head colors are visual identifiers only; no semantic role is assigned to a head.</text>
-<text x="60" y="853" class="tiny">Tensor notation: B = batch size · T = sequence length · 64 = model width · 16 = per-head width. Illustrative flow, not a captured activation.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="t d">
+<title id="t">PythonMind four-head causal self-attention dataflow</title><desc id="d">Implementation-grounded dataflow for the configured example: input width 64, joint QKV projection to 192, reshape into four heads of width 16, causal scaled dot-product attention in parallel, concatenate to 64 dimensions, and output projection back to 64.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="1" stop-color="#10283d"/></linearGradient><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#63dfca"/></marker><style>
+.e{font:700 15px Arial;letter-spacing:2.3px;fill:#67ddeb}.h{font:700 39px Arial;fill:#f2f7fc}.sub{font:18px Arial;fill:#a8bdcf}.title{font:700 21px Arial;fill:#f1f7fb}.body{font:16px Arial;fill:#c1d1de}.micro{font:14px Arial;fill:#91aabe}.panel{fill:#0d2032;stroke:#294b65;stroke-width:2}.wire{stroke:#63dfca;stroke-width:3;fill:none;marker-end:url(#arr)}.head{fill:#122c45;stroke:#3981aa;stroke-width:2}
+</style></defs>
+<rect width="1600" height="1080" rx="30" fill="url(#bg)"/><circle cx="1400" cy="100" r="230" fill="#00c9a7" opacity=".06"/>
+<text x="72" y="66" class="e">PYTHONMIND CORE / ATTENTION MECHANICS</text><text x="72" y="128" class="h">Multi-head attention, step by step</text><text x="72" y="166" class="sub">Configured example · embedding width 64 · four heads · 16 dimensions per head</text>
+<!-- stage sequence -->
+<g>
+<rect x="72" y="220" width="250" height="150" rx="18" class="panel"/><text x="98" y="260" class="e">01 / INPUT</text><text x="98" y="304" class="title">Token states X</text><text x="98" y="342" class="body">[B, T, 64]</text>
+<path d="M322 295H365" class="wire"/>
+<rect x="375" y="220" width="290" height="150" rx="18" class="panel"/><text x="401" y="260" class="e">02 / JOINT QKV</text><text x="401" y="304" class="title">Linear projection</text><text x="401" y="342" class="body">64 → 3 × 64 = 192</text>
+<path d="M665 295H708" class="wire"/>
+<rect x="718" y="220" width="290" height="150" rx="18" class="panel"/><text x="744" y="260" class="e">03 / SPLIT HEADS</text><text x="744" y="304" class="title">Reshape + transpose</text><text x="744" y="342" class="body">4 heads × 16 dimensions</text>
+<path d="M1008 295H1050" class="wire"/>
+<rect x="1060" y="220" width="468" height="150" rx="18" fill="#103b3a" stroke="#20b99d" stroke-width="2"/><text x="1088" y="260" class="e" fill="#7be6d2">04 / PARALLEL ATTENTION</text><text x="1088" y="304" class="title">Four independent head operations</text><text x="1088" y="342" class="body">Each head uses its own Q, K and V slices</text>
+</g>
+<!-- four heads row -->
+<g>
+<rect x="72" y="430" width="340" height="180" rx="18" class="head"/><text x="100" y="472" class="e">HEAD 01</text><text x="100" y="516" class="title">Scaled dot-product</text><text x="100" y="552" class="body">Q₁K₁ᵀ / √16</text><text x="100" y="580" class="micro">Causal mask → softmax → V₁</text>
+<rect x="442" y="430" width="340" height="180" rx="18" class="head"/><text x="470" y="472" class="e">HEAD 02</text><text x="470" y="516" class="title">Scaled dot-product</text><text x="470" y="552" class="body">Q₂K₂ᵀ / √16</text><text x="470" y="580" class="micro">Causal mask → softmax → V₂</text>
+<rect x="812" y="430" width="340" height="180" rx="18" class="head"/><text x="840" y="472" class="e">HEAD 03</text><text x="840" y="516" class="title">Scaled dot-product</text><text x="840" y="552" class="body">Q₃K₃ᵀ / √16</text><text x="840" y="580" class="micro">Causal mask → softmax → V₃</text>
+<rect x="1182" y="430" width="346" height="180" rx="18" class="head"/><text x="1210" y="472" class="e">HEAD 04</text><text x="1210" y="516" class="title">Scaled dot-product</text><text x="1210" y="552" class="body">Q₄K₄ᵀ / √16</text><text x="1210" y="580" class="micro">Causal mask → softmax → V₄</text>
+</g>
+<!-- merge pipeline -->
+<path d="M242 610V665H800M612 610V665M982 610V665M1355 610V665H800V700" fill="none" stroke="#63dfca" stroke-width="2.5"/>
+<rect x="585" y="700" width="430" height="110" rx="18" class="panel"/><text x="615" y="740" class="e">05 / CONCATENATE</text><text x="615" y="778" class="title">Join head outputs → [B, T, 64]</text>
+<path d="M800 810V845" class="wire"/>
+<rect x="585" y="855" width="430" height="110" rx="18" fill="#103b3a" stroke="#20b99d" stroke-width="2"/><text x="615" y="895" class="e" fill="#7be6d2">06 / OUTPUT PROJECTION</text><text x="615" y="933" class="title">Linear(64 → 64)</text>
+<!-- mask inset -->
+<rect x="72" y="700" width="430" height="265" rx="18" class="panel"/><text x="100" y="742" class="e">CAUSAL MASK / EVERY HEAD</text><text x="100" y="780" class="title">Future positions blocked</text>
+<g stroke="#38576c" stroke-width="1.5">
+<rect x="110" y="810" width="48" height="38" rx="5" fill="#138b7e"/><rect x="164" y="810" width="48" height="38" rx="5" fill="#26394b"/><rect x="218" y="810" width="48" height="38" rx="5" fill="#26394b"/><rect x="272" y="810" width="48" height="38" rx="5" fill="#26394b"/><rect x="326" y="810" width="48" height="38" rx="5" fill="#26394b"/>
+<rect x="110" y="852" width="48" height="38" rx="5" fill="#138b7e"/><rect x="164" y="852" width="48" height="38" rx="5" fill="#138b7e"/><rect x="218" y="852" width="48" height="38" rx="5" fill="#26394b"/><rect x="272" y="852" width="48" height="38" rx="5" fill="#26394b"/><rect x="326" y="852" width="48" height="38" rx="5" fill="#26394b"/>
+<rect x="110" y="894" width="48" height="38" rx="5" fill="#138b7e"/><rect x="164" y="894" width="48" height="38" rx="5" fill="#138b7e"/><rect x="218" y="894" width="48" height="38" rx="5" fill="#138b7e"/><rect x="272" y="894" width="48" height="38" rx="5" fill="#26394b"/><rect x="326" y="894" width="48" height="38" rx="5" fill="#26394b"/>
+</g><text x="390" y="834" class="micro">Allowed</text><text x="390" y="862" class="micro">Masked</text><text x="100" y="950" class="micro">Illustrative lower triangle · applies to all heads</text>
+<!-- notes -->
+<rect x="1070" y="700" width="458" height="265" rx="18" fill="#10283d" stroke="#31536a" stroke-width="2"/><text x="1100" y="742" class="e">SHAPE LEGEND</text><text x="1100" y="788" class="body">B = batch size</text><text x="1100" y="824" class="body">T = sequence length</text><text x="1100" y="860" class="body">64 = model / embedding width</text><text x="1100" y="896" class="body">16 = width of each head</text><text x="1100" y="940" class="micro">Head colors are identifiers, not learned semantic roles.</text>
+<text x="72" y="1030" class="micro">Conceptual tensor flow based on the configured implementation. Shapes describe the configured example, not captured runtime activations.</text>
 </svg>
