@@ -41,3 +41,15 @@ jobs:
           name: pythonmind-prompt-comparison-v1
           path: benchmark_prompt_comparison_v1.json
           if-no-files-found: error
+
+      - name: Train Config F regularized model
+        run: python -m core.train_config_f
+
+      - name: Upload Config F experiment results
+        uses: actions/upload-artifact@v4
+        with:
+          name: pythonmind-config-f-results
+          path: |
+            checkpoints/pythonmind_config_f.pt
+            reports/config_f_training_history.csv
+          if-no-files-found: error
