@@ -1,30 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="t d">
-<title id="t">Causal self-attention explained</title><desc id="d">Illustrative lower-triangular causal attention mask showing that each token can attend only to itself and preceding tokens.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111F"/><stop offset="1" stop-color="#102A43"/></linearGradient><linearGradient id="cell"><stop stop-color="#235D83"/><stop offset="1" stop-color="#00A98F"/></linearGradient></defs>
-<rect width="1200" height="650" rx="26" fill="url(#bg)"/>
-<text x="55" y="65" fill="#63DDF2" font-family="Arial" font-size="17" font-weight="700" letter-spacing="3">ATTENTION MECHANICS / CAUSAL MASK</text>
-<text x="55" y="112" fill="#F0F6FC" font-family="Arial" font-size="34" font-weight="700">No looking into the future</text>
-<text x="55" y="150" fill="#AFC4D8" font-family="Arial" font-size="18">Illustrative 5-token mask · bright cells are allowed attention positions</text>
-<g font-family="Arial" font-size="16" fill="#D8E7F4">
- <text x="260" y="210" text-anchor="middle">print</text><text x="350" y="210" text-anchor="middle">(</text><text x="440" y="210" text-anchor="middle">2</text><text x="530" y="210" text-anchor="middle">+</text><text x="620" y="210" text-anchor="middle">2</text>
- <text x="150" y="272" text-anchor="end">print</text><text x="150" y="362" text-anchor="end">(</text><text x="150" y="452" text-anchor="end">2</text><text x="150" y="542" text-anchor="end">+</text><text x="150" y="632" text-anchor="end">2</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" role="img" aria-labelledby="t d">
+<title id="t">Causal self-attention mask</title><desc id="d">A five-token lower triangular mask. Rows represent query positions and columns represent key positions. Each query may attend to itself and earlier tokens; future positions are masked before softmax.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="1" stop-color="#10283d"/></linearGradient><linearGradient id="allow"><stop stop-color="#168aad"/><stop offset="1" stop-color="#00c9a7"/></linearGradient><style>
+.e{font:700 15px Arial;letter-spacing:2.5px;fill:#67ddeb}.h{font:700 42px Arial;fill:#f2f7fc}.sub{font:18px Arial;fill:#a8bdcf}.title{font:700 22px Arial;fill:#f1f7fb}.body{font:17px Arial;fill:#c1d1de}.micro{font:14px Arial;fill:#91aabe}
+</style></defs>
+<rect width="1500" height="920" rx="30" fill="url(#bg)"/><circle cx="1310" cy="120" r="230" fill="#00c9a7" opacity=".07"/>
+<text x="72" y="68" class="e">PYTHONMIND CORE / ATTENTION MECHANICS</text><text x="72" y="132" class="h">Causal masking: no looking ahead</text><text x="72" y="172" class="sub">An illustrative 5-token attention mask · bright cells are allowed positions</text>
+<!-- matrix -->
+<text x="260" y="248" class="e">KEY POSITIONS →</text><text x="72" y="465" class="e" transform="rotate(-90 72 465)">QUERY POSITIONS →</text>
+<g font-family="Arial" font-size="18" fill="#d9e8f4" text-anchor="middle">
+<text x="340" y="300">t₁</text><text x="440" y="300">t₂</text><text x="540" y="300">t₃</text><text x="640" y="300">t₄</text><text x="740" y="300">t₅</text>
+<text x="235" y="370">t₁</text><text x="235" y="470">t₂</text><text x="235" y="570">t₃</text><text x="235" y="670">t₄</text><text x="235" y="770">t₅</text></g>
+<g stroke="#31536a" stroke-width="2">
+<rect x="290" y="320" width="100" height="90" rx="10" fill="url(#allow)"/>
+<rect x="390" y="320" width="100" height="90" rx="10" fill="#1b2b3b"/><rect x="490" y="320" width="100" height="90" rx="10" fill="#1b2b3b"/><rect x="590" y="320" width="100" height="90" rx="10" fill="#1b2b3b"/><rect x="690" y="320" width="100" height="90" rx="10" fill="#1b2b3b"/>
+<rect x="290" y="420" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="390" y="420" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="490" y="420" width="100" height="90" rx="10" fill="#1b2b3b"/><rect x="590" y="420" width="100" height="90" rx="10" fill="#1b2b3b"/><rect x="690" y="420" width="100" height="90" rx="10" fill="#1b2b3b"/>
+<rect x="290" y="520" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="390" y="520" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="490" y="520" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="590" y="520" width="100" height="90" rx="10" fill="#1b2b3b"/><rect x="690" y="520" width="100" height="90" rx="10" fill="#1b2b3b"/>
+<rect x="290" y="620" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="390" y="620" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="490" y="620" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="590" y="620" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="690" y="620" width="100" height="90" rx="10" fill="#1b2b3b"/>
+<rect x="290" y="720" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="390" y="720" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="490" y="720" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="590" y="720" width="100" height="90" rx="10" fill="url(#allow)"/><rect x="690" y="720" width="100" height="90" rx="10" fill="url(#allow)"/>
 </g>
-<g stroke="#284B66" stroke-width="2">
- <rect x="215" y="230" width="90" height="70" rx="8" fill="url(#cell)"/>
- <rect x="305" y="230" width="90" height="70" rx="8" fill="#172638"/><rect x="395" y="230" width="90" height="70" rx="8" fill="#172638"/><rect x="485" y="230" width="90" height="70" rx="8" fill="#172638"/><rect x="575" y="230" width="90" height="70" rx="8" fill="#172638"/>
- <rect x="215" y="320" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="305" y="320" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="395" y="320" width="90" height="70" rx="8" fill="#172638"/><rect x="485" y="320" width="90" height="70" rx="8" fill="#172638"/><rect x="575" y="320" width="90" height="70" rx="8" fill="#172638"/>
- <rect x="215" y="410" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="305" y="410" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="395" y="410" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="485" y="410" width="90" height="70" rx="8" fill="#172638"/><rect x="575" y="410" width="90" height="70" rx="8" fill="#172638"/>
- <rect x="215" y="500" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="305" y="500" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="395" y="500" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="485" y="500" width="90" height="70" rx="8" fill="url(#cell)"/><rect x="575" y="500" width="90" height="70" rx="8" fill="#172638"/>
- <rect x="215" y="590" width="90" height="45" rx="8" fill="url(#cell)"/><rect x="305" y="590" width="90" height="45" rx="8" fill="url(#cell)"/><rect x="395" y="590" width="90" height="45" rx="8" fill="url(#cell)"/><rect x="485" y="590" width="90" height="45" rx="8" fill="url(#cell)"/><rect x="575" y="590" width="90" height="45" rx="8" fill="url(#cell)"/>
-</g>
-<g font-family="Arial" fill="#E9FFF9" font-size="18" font-weight="700" text-anchor="middle">
- <text x="260" y="273">✓</text><text x="260" y="363">✓</text><text x="350" y="363">✓</text><text x="260" y="453">✓</text><text x="350" y="453">✓</text><text x="440" y="453">✓</text><text x="260" y="543">✓</text><text x="350" y="543">✓</text><text x="440" y="543">✓</text><text x="530" y="543">✓</text>
-</g>
-<g font-family="Arial">
- <rect x="760" y="235" width="380" height="120" rx="16" fill="#102840" stroke="#2F6A91" stroke-width="2"/>
- <text x="790" y="278" fill="#72DDF2" font-size="18" font-weight="700">ALLOWED</text><text x="790" y="315" fill="#F0F6FC" font-size="21">Current + previous tokens</text>
- <rect x="760" y="380" width="380" height="120" rx="16" fill="#172638" stroke="#3B5268" stroke-width="2"/>
- <text x="790" y="423" fill="#9FB4C9" font-size="18" font-weight="700">MASKED</text><text x="790" y="460" fill="#F0F6FC" font-size="21">Future tokens are hidden</text>
- <text x="760" y="555" fill="#AFC4D8" font-size="17">This is a teaching illustration,</text><text x="760" y="583" fill="#AFC4D8" font-size="17">not a measured attention heatmap.</text>
-</g>
+<g font-family="Arial" font-size="28" font-weight="700" text-anchor="middle" fill="#eafff9">
+<text x="340" y="377">✓</text><text x="340" y="477">✓</text><text x="440" y="477">✓</text><text x="340" y="577">✓</text><text x="440" y="577">✓</text><text x="540" y="577">✓</text><text x="340" y="677">✓</text><text x="440" y="677">✓</text><text x="540" y="677">✓</text><text x="640" y="677">✓</text><text x="340" y="777">✓</text><text x="440" y="777">✓</text><text x="540" y="777">✓</text><text x="640" y="777">✓</text><text x="740" y="777">✓</text></g>
+<!-- explanation -->
+<rect x="880" y="300" width="540" height="170" rx="20" fill="#103b3a" stroke="#20b99d" stroke-width="2"/><circle cx="920" cy="345" r="8" fill="#49e0c1"/><text x="948" y="352" class="e" fill="#7be6d2">ALLOWED</text><text x="920" y="405" class="title">Current token + all earlier tokens</text><text x="920" y="440" class="body">The model can use available context to predict next.</text>
+<rect x="880" y="500" width="540" height="170" rx="20" fill="#18293a" stroke="#526b80" stroke-width="2"/><circle cx="920" cy="545" r="8" fill="#8196a9"/><text x="948" y="552" class="e" fill="#a9bdcf">MASKED</text><text x="920" y="605" class="title">All future positions</text><text x="920" y="640" class="body">Their attention scores are blocked before softmax.</text>
+<rect x="880" y="700" width="540" height="110" rx="18" fill="#10283d" stroke="#31536a"/><text x="910" y="744" class="body">Rows = queries · columns = keys</text><text x="910" y="778" class="micro">Teaching illustration only — not measured attention weights.</text>
+<text x="72" y="875" class="micro">WHY IT MATTERS  /  Causal masking prevents the decoder from using future tokens during next-token prediction.</text>
 </svg>
