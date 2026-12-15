@@ -1,14 +1,37 @@
-# PythonMind
-https://python34aadhil.streamlit.app/
+<div align="center">
 
-> A Python coding assistant with a from-scratch research model and a compact pretrained code-model option.
+# PYTHONMIND
 
-PythonMind has two separate model tracks:
+**A Python coding assistant · Transformer research · Compact code-model integration**
 
-- **PythonMind Core:** a small decoder-only Transformer implemented in PyTorch from scratch for learning and controlled experiments.
-- **PythonMind Pro:** an assistant powered by `Qwen/Qwen2.5-Coder-0.5B-Instruct` (Apache-2.0). This is a pretrained third-party model integrated into this project, not a model trained from scratch by PythonMind.
+<p>
+  <a href="https://python34aadhil.streamlit.app/"><strong>OPEN LIVE DEMO ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/architecture.md">SYSTEM ARCHITECTURE</a>
+  &nbsp;·&nbsp;
+  <a href="docs/ROADMAP.md">DEVELOPMENT ROADMAP</a>
+</p>
 
-Core checkpoints are experimental research models and are not reliable general-purpose coding assistants. Pro is the recommended model for the local chat application.
+<p>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12"/>
+  <img src="https://img.shields.io/badge/PyTorch-Transformer%20Core-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch Transformer Core"/>
+  <img src="https://img.shields.io/badge/Models-Core%20%2B%20Pro-12B886?style=flat-square" alt="Two model tracks"/>
+  <img src="https://img.shields.io/github/license/aadhilahamath07-pixel/pythonmind?style=flat-square" alt="Repository license"/>
+</p>
+
+</div>
+
+> An experimental coding assistant with two deliberately separate tracks: a decoder-only Transformer built from scratch, and an integrated compact pretrained code model.
+
+| **PYTHONMIND CORE** | **PYTHONMIND PRO** |
+|:---|:---|
+| PyTorch decoder-only Transformer implemented from scratch. | Integrated `Qwen/Qwen2.5-Coder-0.5B-Instruct` (Apache-2.0). |
+| Built for learning, architecture experiments and controlled evaluation. | Pretrained third-party model used as the recommended assistant. |
+| Experimental checkpoints; not a reliable general-purpose coding model. | Not trained from scratch by PythonMind. |
+
+**Repository navigation** · [Implementation](#current-implementation) · [Architecture](#architecture) · [Experiments](#experiment-results) · [Setup](#run-locally-on-windows-command-prompt) · [Evaluation](#evaluation-principles) · [Roadmap](#planned-work)
+
+---
 
 ## Current implementation
 
@@ -67,11 +90,7 @@ The current experiment dashboard summarizes the available Config C, D and E snap
   <img src="docs/visuals/experiment-dashboard.svg" alt="PythonMind Config C, D and E aggregate experiment dashboard" width="100%"/>
 </p>
 
-<p align="center">
-  <img src="docs/visuals/overfitting-analysis.svg" alt="Config E overfitting comparison between epoch 9 and epoch 300" width="100%"/>
-</p>
-
-See the [full experiment analysis](docs/EXPERIMENT_RESULTS.md) and [machine-readable aggregate metrics](reports/experiment-summary.csv). The Config C, D and E training scripts now append every completed epoch to experiment-specific CSV files under `reports/` when those experiments are run again.
+See the [full experiment analysis](docs/EXPERIMENT_RESULTS.md), [standalone Config E overfitting analysis](docs/visuals/overfitting-analysis.svg), and [machine-readable aggregate metrics](reports/experiment-summary.csv). The Config C, D and E training scripts now append every completed epoch to experiment-specific CSV files under `reports/` when those experiments are run again.
 
 ### Inference flow
 
