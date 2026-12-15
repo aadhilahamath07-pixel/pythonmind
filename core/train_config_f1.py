@@ -1,7 +1,7 @@
-"""Config F.1: prompt-conditioned completion training on the broader corpus.
+"""Config F.1: prompt-conditioned completion training on the targeted corpus.
 
 Unlike Config E/F, loss is applied only to tokens after an explicit prompt.
-Each function contributes a name-only prefix and a full-signature prefix when
+Each function contributes one name-only example and three full-signature examples when
 the tokenizer preserves the exact prefix tokenization used at inference.
 """
 import ast
