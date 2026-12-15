@@ -1,74 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="t d">
-<title id="t">PythonMind Core — Transformer internals</title><desc id="d">Technical infographic showing tokenization, token and position embeddings, stacked decoder blocks with causal multi-head attention and feed-forward networks, then logits and autoregressive generation.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">PythonMind Core — decoder-only Transformer architecture</title>
+<desc id="desc">A refined technical architecture diagram showing text tokenization, token and positional embeddings, repeated decoder blocks with causal multi-head attention, feed-forward processing and residual normalization, followed by vocabulary logits and autoregressive token generation.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111F"/><stop offset="1" stop-color="#102A43"/></linearGradient>
- <linearGradient id="cyan"><stop stop-color="#328BFF"/><stop offset="1" stop-color="#00D6B0"/></linearGradient>
- <linearGradient id="violet"><stop stop-color="#786BFF"/><stop offset="1" stop-color="#36B8E8"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
- <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10" fill="#55DCCB"/></marker>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="1" stop-color="#10283d"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#168aad"/><stop offset="1" stop-color="#00c9a7"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#635bdb"/><stop offset="1" stop-color="#358acb"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="28"/></filter>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#63dfca"/></marker>
+ <style>
+ .eyebrow{font:700 15px Arial,sans-serif;letter-spacing:3px;fill:#67ddeb}
+ .heading{font:700 42px Arial,sans-serif;fill:#f2f7fc}
+ .sub{font:18px Arial,sans-serif;fill:#a8bdcf}
+ .step{font:700 14px Arial,sans-serif;letter-spacing:2px;fill:#6ddfea}
+ .cardtitle{font:700 22px Arial,sans-serif;fill:#f1f7fb}
+ .body{font:16px Arial,sans-serif;fill:#b9ccda}
+ .micro{font:14px Arial,sans-serif;fill:#91aabe}
+ .panel{fill:#0d2032;stroke:#294b65;stroke-width:2}
+ .node{fill:#122b42;stroke:#34708f;stroke-width:2}
+ .wire{stroke:#63dfca;stroke-width:3;fill:none;marker-end:url(#arrow)}
+ .line{stroke:#31516a;stroke-width:1.5}
+ </style>
 </defs>
-<rect width="1440" height="900" rx="28" fill="url(#bg)"/>
-<circle cx="1280" cy="120" r="170" fill="#00C9A7" opacity=".07" filter="url(#glow)"/>
-<text x="58" y="70" fill="#63DDF2" font-family="Arial" font-size="18" font-weight="700" letter-spacing="4">PYTHONMIND CORE / MODEL ANATOMY</text>
-<text x="58" y="125" fill="#F0F6FC" font-family="Arial" font-size="38" font-weight="700">Inside a decoder-only Transformer</text>
-<text x="58" y="162" fill="#9FB4C9" font-family="Arial" font-size="19">Conceptual view of the PyTorch Core inference path · not to scale</text>
-<!-- input tokens -->
-<g font-family="Arial">
- <text x="65" y="230" fill="#72DDF2" font-size="15" font-weight="700" letter-spacing="2">01 / TEXT → TOKENS</text>
- <rect x="62" y="250" width="260" height="92" rx="16" fill="#122B43" stroke="#367EAC" stroke-width="2"/>
- <text x="82" y="282" fill="#F1F6FC" font-size="18" font-weight="700">"print(2 + 2)"</text>
- <g font-size="14" font-weight="700">
-  <rect x="82" y="298" width="55" height="28" rx="7" fill="#1D5274"/><text x="109" y="317" text-anchor="middle" fill="#EAF6FF">print</text>
-  <rect x="143" y="298" width="40" height="28" rx="7" fill="#1D5274"/><text x="163" y="317" text-anchor="middle" fill="#EAF6FF">(2</text>
-  <rect x="189" y="298" width="40" height="28" rx="7" fill="#1D5274"/><text x="209" y="317" text-anchor="middle" fill="#EAF6FF">+</text>
-  <rect x="235" y="298" width="62" height="28" rx="7" fill="#1D5274"/><text x="266" y="317" text-anchor="middle" fill="#EAF6FF">2)</text>
+<rect width="1600" height="1000" rx="30" fill="url(#bg)"/>
+<circle cx="1370" cy="110" r="230" fill="#00c9a7" opacity=".08" filter="url(#soft)"/>
+<circle cx="160" cy="900" r="200" fill="#2878b8" opacity=".07" filter="url(#soft)"/>
+<text x="72" y="66" class="eyebrow">PYTHONMIND CORE  /  MODEL ANATOMY</text>
+<text x="72" y="128" class="heading">Inside the decoder-only Transformer</text>
+<text x="72" y="166" class="sub">The Core inference path, from source text to the next generated token.</text>
+<rect x="1280" y="68" width="248" height="42" rx="21" fill="#102f40" stroke="#237d82"/>
+<circle cx="1304" cy="89" r="5" fill="#39d6b5"/>
+<text x="1320" y="95" class="micro" fill="#bff7ed">CONCEPTUAL · NOT TO SCALE</text>
+
+<!-- Main flow cards -->
+<g>
+ <rect x="72" y="230" width="260" height="510" rx="22" class="panel"/>
+ <text x="98" y="272" class="step">01 / INPUT</text>
+ <text x="98" y="314" class="cardtitle">Text → tokens</text>
+ <text x="98" y="350" class="body">Input source code or text</text>
+ <rect x="98" y="386" width="208" height="82" rx="13" class="node"/>
+ <text x="116" y="419" class="body" fill="#f2f7fc">print(2 + 2)</text>
+ <text x="116" y="447" class="micro">Example prompt</text>
+ <path d="M116 493H288" class="line"/>
+ <text x="98" y="530" class="step">TOKEN IDS</text>
+ <g>
+  <rect x="98" y="550" width="88" height="48" rx="9" fill="#17415a"/><text x="142" y="580" text-anchor="middle" class="body">print</text>
+  <rect x="198" y="550" width="88" height="48" rx="9" fill="#17415a"/><text x="242" y="580" text-anchor="middle" class="body">(2 +</text>
+  <rect x="98" y="612" width="88" height="48" rx="9" fill="#17415a"/><text x="142" y="642" text-anchor="middle" class="body">2)</text>
+  <rect x="198" y="612" width="88" height="48" rx="9" fill="#17415a"/><text x="242" y="642" text-anchor="middle" class="body">…</text>
  </g>
- <path d="M322 296 H365" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
- <text x="385" y="230" fill="#72DDF2" font-size="15" font-weight="700" letter-spacing="2">02 / VECTOR REPRESENTATION</text>
- <rect x="382" y="250" width="270" height="92" rx="16" fill="#122B43" stroke="#367EAC" stroke-width="2"/>
- <text x="402" y="282" fill="#F1F6FC" font-size="18" font-weight="700">Token embedding</text>
- <text x="402" y="312" fill="#AFC4D8" font-size="15">+ positional information</text>
- <path d="M652 296 H694" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
- <!-- transformer stack -->
- <text x="715" y="230" fill="#72DDF2" font-size="15" font-weight="700" letter-spacing="2">03 / DECODER BLOCKS</text>
- <rect x="710" y="250" width="430" height="390" rx="20" fill="#0C1D30" stroke="#2B5878" stroke-width="2"/>
- <text x="735" y="284" fill="#C9D9E8" font-size="16" font-weight="700">Repeated N × Transformer block</text>
- <rect x="744" y="306" width="360" height="105" rx="14" fill="#142E4B" stroke="#368BFF" stroke-width="2"/>
- <text x="764" y="339" fill="#69D8FF" font-size="15" font-weight="700">ATTENTION SUBLAYER</text>
- <text x="764" y="371" fill="#F1F6FC" font-size="22" font-weight="700">Causal multi-head attention</text>
- <text x="764" y="393" fill="#AFC4D8" font-size="14">Q · K · V projections / causal mask</text>
- <path d="M924 411 V435" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
- <rect x="744" y="442" width="360" height="74" rx="14" fill="#1D2850" stroke="#786BFF" stroke-width="2"/>
- <text x="764" y="472" fill="#B7B1FF" font-size="15" font-weight="700">FEED-FORWARD NETWORK</text>
- <text x="764" y="497" fill="#F1F6FC" font-size="19" font-weight="700">Non-linear feature transformation</text>
- <path d="M924 516 V540" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
- <rect x="744" y="547" width="360" height="65" rx="14" fill="#123C43" stroke="#00C9A7" stroke-width="2"/>
- <text x="764" y="575" fill="#7DE9D7" font-size="15" font-weight="700">RESIDUAL + NORMALIZATION</text>
- <text x="764" y="597" fill="#D9F8F2" font-size="17">Skip connections · LayerNorm</text>
- <path d="M1140 445 H1184" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
- <!-- output -->
- <text x="1200" y="230" fill="#72DDF2" font-size="15" font-weight="700" letter-spacing="2">04 / PREDICT</text>
- <rect x="1195" y="250" width="190" height="92" rx="16" fill="#123C43" stroke="#00C9A7" stroke-width="2"/>
- <text x="1215" y="285" fill="#F1F6FC" font-size="19" font-weight="700">Logits</text>
- <text x="1215" y="313" fill="#AFC4D8" font-size="14">Vocabulary scores</text>
- <path d="M1290 342 V382" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
- <rect x="1195" y="390" width="190" height="92" rx="16" fill="#123C43" stroke="#00C9A7" stroke-width="2"/>
- <text x="1215" y="425" fill="#F1F6FC" font-size="18" font-weight="700">Decode</text>
- <text x="1215" y="453" fill="#AFC4D8" font-size="14">Select next token</text>
- <path d="M1290 482 V520" stroke="#55DCCB" stroke-width="3" marker-end="url(#arrow)"/>
- <rect x="1195" y="528" width="190" height="92" rx="16" fill="#123C43" stroke="#00C9A7" stroke-width="2"/>
- <text x="1215" y="563" fill="#F1F6FC" font-size="18" font-weight="700">Generated text</text>
- <text x="1215" y="591" fill="#AFC4D8" font-size="14">Repeat autoregressively</text>
+ <text x="98" y="704" class="micro">Tokenizer maps text into IDs.</text>
 </g>
-<!-- bottom detail band -->
-<path d="M60 690 H1380" stroke="#29465F" stroke-width="2"/>
-<text x="62" y="735" fill="#63DDF2" font-family="Arial" font-size="16" font-weight="700" letter-spacing="2">WHAT HAPPENS INSIDE ATTENTION?</text>
-<g font-family="Arial">
- <rect x="62" y="760" width="380" height="85" rx="14" fill="#102840" stroke="#2F6A91"/>
- <text x="84" y="793" fill="#F0F6FC" font-size="20" font-weight="700">Q · K · V</text><text x="84" y="820" fill="#AFC4D8" font-size="15">Queries, keys and values are projected</text>
- <rect x="470" y="760" width="380" height="85" rx="14" fill="#102840" stroke="#2F6A91"/>
- <text x="492" y="793" fill="#F0F6FC" font-size="20" font-weight="700">Causal mask</text><text x="492" y="820" fill="#AFC4D8" font-size="15">Each position can only use past/current tokens</text>
- <rect x="878" y="760" width="500" height="85" rx="14" fill="#102840" stroke="#2F6A91"/>
- <text x="900" y="793" fill="#F0F6FC" font-size="20" font-weight="700">Multiple heads</text><text x="900" y="820" fill="#AFC4D8" font-size="15">Different learned projections capture different relationships</text>
+
+<path d="M332 485H370" class="wire"/>
+
+<g>
+ <rect x="380" y="230" width="270" height="510" rx="22" class="panel"/>
+ <text x="406" y="272" class="step">02 / EMBEDDINGS</text>
+ <text x="406" y="314" class="cardtitle">Vector space</text>
+ <text x="406" y="350" class="body">Convert token IDs into</text>
+ <text x="406" y="375" class="body">learned vector representations.</text>
+ <rect x="406" y="420" width="218" height="92" rx="14" fill="#142f4a" stroke="#397cb0" stroke-width="2"/>
+ <text x="515" y="458" text-anchor="middle" class="cardtitle">Token</text>
+ <text x="515" y="486" text-anchor="middle" class="micro">embedding</text>
+ <text x="515" y="548" text-anchor="middle" font-size="25" fill="#6edfd4">+</text>
+ <rect x="406" y="574" width="218" height="92" rx="14" fill="#1c2d50" stroke="#6e71cf" stroke-width="2"/>
+ <text x="515" y="612" text-anchor="middle" class="cardtitle">Position</text>
+ <text x="515" y="640" text-anchor="middle" class="micro">information</text>
+ <text x="406" y="704" class="micro">Combined representation enters decoder.</text>
 </g>
+<path d="M650 485H688" class="wire"/>
+
+<!-- Decoder block -->
+<g>
+ <rect x="700" y="210" width="500" height="550" rx="24" fill="#0b1d2d" stroke="#3b6b86" stroke-width="2.5"/>
+ <rect x="700" y="210" width="500" height="8" rx="4" fill="url(#cyan)"/>
+ <text x="730" y="260" class="step">03 / DECODER STACK</text>
+ <text x="730" y="300" class="cardtitle">Repeated Transformer blocks</text>
+ <text x="730" y="330" class="micro">Each block refines the contextual representation.</text>
+ <rect x="738" y="366" width="424" height="126" rx="17" fill="#132d49" stroke="#328bc4" stroke-width="2"/>
+ <text x="766" y="401" class="step" fill="#6bd8fa">ATTENTION SUBLAYER</text>
+ <text x="766" y="441" class="cardtitle">Causal multi-head attention</text>
+ <text x="766" y="469" class="body">Q · K · V projections + causal mask</text>
+ <path d="M950 492V520" class="wire"/>
+ <rect x="738" y="530" width="424" height="100" rx="17" fill="#20294b" stroke="#7772d9" stroke-width="2"/>
+ <text x="766" y="566" class="step" fill="#b6b1ff">FEED-FORWARD SUBLAYER</text>
+ <text x="766" y="603" class="cardtitle">Non-linear transformation</text>
+ <path d="M950 630V656" class="wire"/>
+ <rect x="738" y="666" width="424" height="68" rx="15" fill="#103b3a" stroke="#19aa91" stroke-width="2"/>
+ <text x="766" y="695" class="step" fill="#78ead8">RESIDUAL + NORMALIZATION</text>
+ <text x="766" y="719" class="body">Skip connections · LayerNorm</text>
+ <text x="950" y="788" text-anchor="middle" class="micro">Block repeated according to model configuration</text>
+</g>
+<path d="M1200 485H1238" class="wire"/>
+
+<!-- Output -->
+<g>
+ <rect x="1250" y="230" width="278" height="510" rx="22" class="panel"/>
+ <text x="1276" y="272" class="step">04 / OUTPUT</text>
+ <text x="1276" y="314" class="cardtitle">Next-token prediction</text>
+ <rect x="1276" y="370" width="226" height="92" rx="14" fill="#123b40" stroke="#19aa91" stroke-width="2"/>
+ <text x="1389" y="408" text-anchor="middle" class="cardtitle">Logits</text>
+ <text x="1389" y="437" text-anchor="middle" class="micro">Scores over vocabulary</text>
+ <path d="M1389 462V500" class="wire"/>
+ <rect x="1276" y="510" width="226" height="82" rx="14" fill="#123b40" stroke="#19aa91" stroke-width="2"/>
+ <text x="1389" y="544" text-anchor="middle" class="cardtitle">Decode</text>
+ <text x="1389" y="570" text-anchor="middle" class="micro">Select next token</text>
+ <path d="M1389 592V628" class="wire"/>
+ <rect x="1276" y="638" width="226" height="74" rx="14" fill="#123b40" stroke="#19aa91" stroke-width="2"/>
+ <text x="1389" y="669" text-anchor="middle" class="cardtitle">Generated token</text>
+ <text x="1389" y="694" text-anchor="middle" class="micro">Append and repeat</text>
+</g>
+
+<!-- Bottom explanation strip -->
+<text x="72" y="830" class="eyebrow">ATTENTION, IN THREE IDEAS</text>
+<g>
+ <rect x="72" y="854" width="456" height="100" rx="17" fill="#10283d" stroke="#2a526d" stroke-width="1.5"/>
+ <text x="98" y="890" class="cardtitle">Q · K · V projections</text>
+ <text x="98" y="923" class="body">Queries, keys and values shape token interactions.</text>
+ <rect x="572" y="854" width="456" height="100" rx="17" fill="#10283d" stroke="#2a526d" stroke-width="1.5"/>
+ <text x="598" y="890" class="cardtitle">Causal masking</text>
+ <text x="598" y="923" class="body">A position cannot attend to future tokens.</text>
+ <rect x="1072" y="854" width="456" height="100" rx="17" fill="#10283d" stroke="#2a526d" stroke-width="1.5"/>
+ <text x="1098" y="890" class="cardtitle">Multiple attention heads</text>
+ <text x="1098" y="923" class="body">Parallel learned projections capture relationships.</text>
+</g>
+<text x="72" y="982" class="micro">PYTHONMIND CORE  ·  PyTorch implementation  ·  Architecture overview, not a parameter-level specification</text>
 </svg>
