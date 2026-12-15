@@ -58,6 +58,21 @@ The Streamlit UI and FastAPI service are separate entry points into the shared i
   <img src="docs/visuals/application-architecture.svg" alt="PythonMind application architecture showing UI, API, inference layer and distinct Core and Pro tracks" width="100%"/>
 </p>
 
+
+### Experiment results — recorded training evidence
+
+The current experiment dashboard summarizes the available Config C, D and E snapshots. These are aggregate recorded metrics, **not reconstructed epoch-by-epoch curves**. Config E's two snapshots show a clear overfitting pattern: training loss falls while validation loss rises.
+
+<p align="center">
+  <img src="docs/visuals/experiment-dashboard.svg" alt="PythonMind Config C, D and E aggregate experiment dashboard" width="100%"/>
+</p>
+
+<p align="center">
+  <img src="docs/visuals/overfitting-analysis.svg" alt="Config E overfitting comparison between epoch 9 and epoch 300" width="100%"/>
+</p>
+
+See the [full experiment analysis](docs/EXPERIMENT_RESULTS.md) and [machine-readable aggregate metrics](reports/experiment-summary.csv). The Config C, D and E training scripts now append every completed epoch to experiment-specific CSV files under `reports/` when those experiments are run again.
+
 ### Inference flow
 
 `Prompt → Tokenizer → Token IDs → Embeddings → Transformer → Logits → Decoding → Generated text`
