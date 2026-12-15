@@ -1,0 +1,5 @@
+experiment,snapshot,epoch,train_loss,train_accuracy,validation_loss,validation_accuracy,notes
+Config C,best recorded validation snapshot,,,"57.78%",3.1613,"38.364%","Combined dataset; aggregate values from previously recorded experiment summary"
+Config D,recorded checkpoint snapshot,10,,,3.4572,"34.36%","Targeted dataset; training accuracy unavailable in recorded summary"
+Config E,best validation checkpoint,9,2.1746,"49.90%",3.4405,"34.55%","Extended memorization run; best validation checkpoint"
+Config E,final training state,300,0.1514,"95.28%",6.1798,"36.18%","Training loss collapse with rising validation loss indicates overfitting"
