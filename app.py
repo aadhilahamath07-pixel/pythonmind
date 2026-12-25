@@ -29,9 +29,19 @@ st.markdown(
         background: color-mix(in srgb, var(--background-color) 88%, transparent);
     }
 
+    /* Keep the mobile navigation drawer fully opaque above the home page. */
+    [data-testid="stSidebar"],
+    [data-testid="stSidebar"] > div,
+    [data-testid="stSidebarContent"],
+    [data-testid="stSidebarUserContent"] {
+        background-color: var(--secondary-background-color) !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+    }
+
     [data-testid="stSidebar"] {
-        background: var(--secondary-background-color);
         border-right: 1px solid color-mix(in srgb, var(--text-color) 13%, transparent);
+        z-index: 1000001;
     }
 
     [data-testid="stSidebar"] > div:first-child {
