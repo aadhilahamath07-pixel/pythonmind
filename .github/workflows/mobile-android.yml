@@ -1,36 +1,98 @@
-name: Build PythonMind Android
+name: PythonMind Android Release
+
 on:
   workflow_dispatch:
   push:
-    branches: [mobile-capacitor, mobile-native-shell, fix-android-webview]
-    paths: ['mobile/**', '.github/workflows/mobile-android.yml']
+    branches: [play-store-release]
+    paths:
+      - 'mobile/**'
+      - '.github/workflows/mobile-android.yml'
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Install dependencies
+
+      - name: Install Capacitor 8 dependencies
         working-directory: mobile
         run: npm install
+
       - name: Generate Android project
         working-directory: mobile
         run: |
           npx cap add android
           npx cap sync android
-      - name: Build debug APK
+
+      - name: Verify Android target API
         working-directory: mobile/android
-        run: bash gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+        run: |
+          grep -E 'targetSdkVersion|compileSdkVersion' variables.gradle
+
+      - name: Configure release signing
+        working-directory: mobile/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "::error::Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD as GitHub Actions secrets before building a Play Store release."
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > app/pythonmind-upload-key.jks
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("app/build.gradle")
+          s = p.read_text()
+          if "signingConfigs" not in s:
+              s = s.replace(
+                  "android {",
+                  """android {
+              signingConfigs {
+                  release {
+                      storeFile file("pythonmind-upload-key.jks")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+          """,
+                  1
+              )
+          pattern = r"(buildTypes\s*\{\s*release\s*\{)"
+          s, count = re.subn(pattern, r"\1\n            signingConfig signingConfigs.release", s, count=1)
+          if count != 1:
+              raise SystemExit("Could not locate release build type in app/build.gradle")
+          p.write_text(s)
+          PY
+
+      - name: Build signed Android App Bundle
+        working-directory: mobile/android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bash gradlew bundleRelease
+
+      - name: Upload Play Store AAB
+        uses: actions/upload-artifact@v4
         with:
-          name: pythonmind-debug-apk
-          path: mobile/android/app/build/outputs/apk/debug/*.apk
+          name: pythonmind-play-store-aab
+          path: mobile/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
+          retention-days: 30
