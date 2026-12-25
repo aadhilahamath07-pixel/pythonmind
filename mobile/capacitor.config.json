@@ -6,7 +6,7 @@
     "url": "https://python34aadhil.streamlit.app/",
     "cleartext": false,
     "allowNavigation": [
-      "python34aadhil.streamlit.app"
+      "*"
     ]
   }
 }
