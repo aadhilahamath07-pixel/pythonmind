@@ -4,6 +4,9 @@
   "webDir": "www",
   "server": {
     "url": "https://python34aadhil.streamlit.app/",
-    "cleartext": false
+    "cleartext": false,
+    "allowNavigation": [
+      "python34aadhil.streamlit.app"
+    ]
   }
 }
