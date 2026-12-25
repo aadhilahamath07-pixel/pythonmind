@@ -7,24 +7,171 @@ st.set_page_config(
     page_title="PythonMind",
     page_icon="🐍",
     layout="wide",
+    initial_sidebar_state="expanded",
 )
 
+if "messages" not in st.session_state:
+    st.session_state["messages"] = []
+
+
+# Use Streamlit's active theme variables instead of fixed dark colours.
+# This keeps the interface readable in both light and dark mode.
 st.markdown(
     """
     <style>
-    .stApp { background: #0b1020; color: #eef2ff; }
-    [data-testid="stHeader"] { background: rgba(11, 16, 32, .9); }
+    :root {
+        color-scheme: light dark;
+    }
+
+    .stApp,
+    [data-testid="stAppViewContainer"] {
+        background: var(--background-color);
+        color: var(--text-color);
+    }
+
+    [data-testid="stHeader"] {
+        background: color-mix(in srgb, var(--background-color) 88%, transparent);
+    }
+
     [data-testid="stSidebar"] {
-        background: #11182b;
-        border-right: 1px solid #26324f;
+        background: var(--secondary-background-color);
+        border-right: 1px solid color-mix(in srgb, var(--text-color) 13%, transparent);
     }
+
+    [data-testid="stSidebar"] > div:first-child {
+        padding-top: 1.25rem;
+    }
+
+    .block-container {
+        max-width: 960px;
+        padding-top: 1.6rem;
+        padding-bottom: 7rem;
+    }
+
+    .pm-brand {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        margin: 0 0 .35rem;
+        font-size: 1.35rem;
+        font-weight: 750;
+        letter-spacing: -.04em;
+        color: var(--text-color);
+    }
+
+    .pm-brand-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: .8rem;
+        background: var(--primary-color);
+        color: white;
+        font-size: 1.2rem;
+    }
+
+    .pm-hero {
+        padding: 1.35rem 1.4rem;
+        margin: .3rem 0 1.3rem;
+        border: 1px solid color-mix(in srgb, var(--primary-color) 28%, var(--text-color) 8%);
+        border-radius: 1.15rem;
+        background: color-mix(in srgb, var(--primary-color) 9%, var(--secondary-background-color));
+    }
+
+    .pm-eyebrow {
+        margin: 0 0 .45rem;
+        color: var(--primary-color);
+        font-size: .76rem;
+        font-weight: 750;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .pm-hero h1 {
+        margin: 0;
+        color: var(--text-color);
+        font-size: clamp(1.65rem, 5vw, 2.35rem);
+        line-height: 1.15;
+        letter-spacing: -.045em;
+    }
+
+    .pm-hero p {
+        margin: .65rem 0 0;
+        max-width: 44rem;
+        color: var(--text-color);
+        opacity: .82;
+        font-size: .98rem;
+        line-height: 1.6;
+    }
+
     [data-testid="stChatMessage"] {
-        border: 1px solid #26324f;
-        border-radius: 14px;
-        background: #11182b;
+        border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+        border-radius: 1rem;
+        background: var(--secondary-background-color);
+        padding: .9rem 1rem;
+        margin-bottom: .8rem;
     }
-    .block-container { max-width: 1000px; padding-top: 2rem; }
-    .stButton > button { border-radius: 10px; }
+
+    [data-testid="stChatMessage"] p,
+    [data-testid="stChatMessage"] li,
+    [data-testid="stChatMessage"] label {
+        color: var(--text-color);
+    }
+
+    [data-testid="stChatInput"] {
+        border-color: color-mix(in srgb, var(--primary-color) 45%, var(--text-color) 12%);
+        border-radius: 1rem;
+    }
+
+    [data-testid="stChatInput"] textarea {
+        color: var(--text-color);
+    }
+
+    .stButton > button {
+        min-height: 2.8rem;
+        border-radius: .85rem;
+        font-weight: 600;
+        transition: border-color .18s ease, transform .18s ease;
+    }
+
+    .stButton > button:hover {
+        border-color: var(--primary-color);
+        transform: translateY(-1px);
+    }
+
+    [data-testid="stCode"] {
+        border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+        border-radius: .8rem;
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: .9rem;
+    }
+
+    @media (max-width: 640px) {
+        .block-container {
+            padding: 1rem .85rem 6rem;
+        }
+
+        .pm-hero {
+            padding: 1.1rem;
+            border-radius: 1rem;
+        }
+
+        [data-testid="stChatMessage"] {
+            padding: .75rem;
+        }
+
+        [data-testid="stSidebar"] {
+            border-right: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .stButton > button {
+            transition: none;
+        }
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -37,46 +184,51 @@ def load_engine(model_name: str) -> PythonMindInference:
 
 
 with st.sidebar:
-    st.title("🐍 PythonMind")
-    st.caption("Your Python coding assistant")
+    st.markdown(
+        '<div class="pm-brand"><span class="pm-brand-mark">🐍</span>PythonMind</div>',
+        unsafe_allow_html=True,
+    )
+    st.caption("Your personal Python coding assistant")
     st.divider()
 
+    if st.button("＋  New conversation", use_container_width=True, type="primary"):
+        st.session_state["messages"] = []
+        st.rerun()
+
+    st.markdown("#### Assistant settings")
     show_experimental = st.toggle("Show experimental models", value=False)
     model_options = ["pro"]
     if show_experimental:
         model_options.extend(name for name in MODEL_SPECS if name != "pro")
 
     model_name = st.selectbox(
-        "Model",
+        "AI model",
         options=model_options,
         format_func=lambda name: (
-            "PythonMind Pro (recommended)"
+            "PythonMind Pro · Recommended"
             if name == "pro"
-            else f"{name} · experimental"
+            else f"{name} · Experimental"
         ),
     )
 
-    max_new_tokens = st.slider("Maximum response length", 32, 768, 320, 32)
-    temperature = st.slider(
-        "Creativity",
-        min_value=0.05,
-        max_value=1.0,
-        value=0.2,
-        step=0.05,
-        help="Lower values are more consistent; higher values are more varied.",
-    )
-    seed = st.number_input(
-        "Seed",
-        min_value=0,
-        max_value=2147483647,
-        value=42,
-        step=1,
-        help="Keep the same seed to make responses more repeatable.",
-    )
-
-    if st.button("＋ New conversation", use_container_width=True):
-        st.session_state["messages"] = []
-        st.rerun()
+    with st.expander("Response controls", expanded=False):
+        max_new_tokens = st.slider("Response length", 32, 768, 320, 32)
+        temperature = st.slider(
+            "Creativity",
+            min_value=0.05,
+            max_value=1.0,
+            value=0.2,
+            step=0.05,
+            help="Lower values are more consistent; higher values are more varied.",
+        )
+        seed = st.number_input(
+            "Seed",
+            min_value=0,
+            max_value=2147483647,
+            value=42,
+            step=1,
+            help="Keep the same seed to make responses more repeatable.",
+        )
 
     st.divider()
     if model_name == "pro":
@@ -86,31 +238,47 @@ with st.sidebar:
         )
     else:
         st.caption(MODEL_SPECS[model_name].description)
-    st.caption("Review and test generated code before using it.")
+    st.caption("Tip: Always review and test generated code before using it.")
 
 
-if "messages" not in st.session_state:
-    st.session_state["messages"] = []
-
-
-st.title("Python coding assistant")
 st.markdown(
-    "Ask for code, an explanation, or help fixing a bug. "
-    "For code requests, PythonMind uses example values by default instead of "
-    "asking for keyboard input."
+    """
+    <section class="pm-hero">
+        <div class="pm-eyebrow">Your coding companion</div>
+        <h1>Build something great with Python.</h1>
+        <p>Ask a question, explore an idea, understand a concept, or get help
+        debugging. PythonMind is ready to work through it with you.</p>
+    </section>
+    """,
+    unsafe_allow_html=True,
 )
 
+
 if not st.session_state["messages"]:
-    st.info(
-        "Try: “Write a function that reverses a string and show it with "
-        "the example `hello`.”"
-    )
+    st.markdown("##### Start with an idea")
+    st.caption("Choose a prompt below or type your own question.")
+
+    quick_prompts = [
+        ("🐍  Write Python code", "Write a Python function that reverses a string. Explain it with an example."),
+        ("📘  Explain a concept", "Explain Python lists and tuples with simple examples."),
+        ("🛠️  Fix a bug", "Show me a common Python error and explain how to debug and fix it."),
+    ]
+    prompt_columns = st.columns(3)
+    for column, (label, prompt_text) in zip(prompt_columns, quick_prompts):
+        with column:
+            if st.button(label, use_container_width=True):
+                st.session_state["pending_prompt"] = prompt_text
+                st.rerun()
+
 
 for message in st.session_state["messages"]:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-prompt = st.chat_input("Ask PythonMind...")
+
+suggested_prompt = st.session_state.pop("pending_prompt", None)
+prompt = suggested_prompt or st.chat_input("Message PythonMind...")
+
 
 if prompt:
     st.session_state["messages"].append({"role": "user", "content": prompt})
@@ -119,7 +287,7 @@ if prompt:
 
     with st.chat_message("assistant"):
         try:
-            with st.spinner("PythonMind is generating a response..."):
+            with st.spinner("PythonMind is thinking..."):
                 engine = load_engine(model_name)
                 answer = engine.generate(
                     prompt=prompt,
