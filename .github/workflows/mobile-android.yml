@@ -2,7 +2,7 @@ name: Build PythonMind Android
 on:
   workflow_dispatch:
   push:
-    branches: [mobile-capacitor]
+    branches: [mobile-capacitor, mobile-native-shell]
     paths: ['mobile/**', '.github/workflows/mobile-android.yml']
 permissions:
   contents: read
