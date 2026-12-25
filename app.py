@@ -19,10 +19,6 @@ if "messages" not in st.session_state:
 st.markdown(
     """
     <style>
-    :root {
-        color-scheme: light dark;
-    }
-
     .stApp,
     [data-testid="stAppViewContainer"] {
         background: var(--background-color);
@@ -277,7 +273,8 @@ for message in st.session_state["messages"]:
 
 
 suggested_prompt = st.session_state.pop("pending_prompt", None)
-prompt = suggested_prompt or st.chat_input("Message PythonMind...")
+chat_prompt = st.chat_input("Message PythonMind...")
+prompt = suggested_prompt or chat_prompt
 
 
 if prompt:
